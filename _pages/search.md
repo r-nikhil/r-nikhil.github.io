@@ -21,6 +21,14 @@ title: Search
 	}
 	#results-container {
 		margin: .5rem 0;
+		/* room for the full 10 results and the half-line gaps between them, so the footer does not jump on every keystroke */
+		min-height: calc(10 * var(--lh, 20px) + 9 * var(--lh, 20px) / 2);
+	}
+	/* one line per result, so ten lines of room is always enough */
+	#results-container li {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 </style>
 

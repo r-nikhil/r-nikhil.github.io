@@ -177,20 +177,24 @@ h1, h2, h3, h4, h5 {
 
 .top .side {
   grid-column: 6;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 12px;
+  display: grid;
+  justify-items: end;
+  align-items: start;
 }
 
-/* without JavaScript only one theme button shows */
+/* both theme buttons share one cell, so the slot is as wide as the longer word and switching "Dark" to "Light"
+   never resizes the header columns; without JavaScript only one shows */
+.top .side > button {
+  grid-area: 1 / 1;
+}
+
 .to-light,
 [data-theme="dark"] .to-dark {
-  display: none;
+  visibility: hidden;
 }
 
 [data-theme="dark"] .to-light {
-  display: inline;
+  visibility: visible;
 }
 
 /* ---- page body ---- */
@@ -359,7 +363,8 @@ main.grid {
   font-size: 13px;
   line-height: var(--lh);
   letter-spacing: -.011em;
-  max-width: 64ch;
+  /* 40.4em = the old 64ch measured in Inter; ch follows the loaded font, so the column used to widen 30px when Inter replaced the fallback */
+  max-width: 40.4em;
   overflow-wrap: break-word;
 }
 
@@ -628,6 +633,26 @@ main.grid {
 
 .post blockquote > :last-child {
   margin-bottom: 0;
+}
+
+/* an embedded tweet starts as a short quote and Twitter's script swaps in a card 6-7 times taller with 10px margins;
+   hold the card's smallest height and its margins up front so the text below stays put */
+.post .twitter-tweet {
+  min-height: 701px;
+  margin: 10px 0;
+}
+
+/* until the card arrives the reserved space reads as an empty card, not a 700px quote rule */
+.post blockquote.twitter-tweet {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+@media (max-width: 37.5rem) {
+  .post .twitter-tweet {
+    min-height: 585px;
+  }
 }
 
 .post hr {
