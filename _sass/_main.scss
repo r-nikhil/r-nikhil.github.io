@@ -190,8 +190,9 @@ h1, h2, h3, h4, h5 {
 
 /* ---- page body ---- */
 
+/* every page starts its first row at the same height (the old home-page spacer: 15px line + 48px row gap) */
 main.grid {
-  padding-top: 120px;
+  padding-top: 183px;
   padding-bottom: 96px;
   row-gap: 48px;
   background: var(--bg);
@@ -260,11 +261,6 @@ main.grid {
   .inline:has(a:hover) a:not(:hover) {
     color: var(--grey);
   }
-}
-
-/* the home page keeps one empty line above the first year */
-.gap {
-  height: 15px;
 }
 
 .prose-s p + p,
@@ -798,7 +794,7 @@ html:not(.seen) main > * {
 
   /* type and row spacing stay exactly as on wide screens; only columns, margins and the header change */
   main.grid {
-    padding-top: 135px;
+    padding-top: 198px;
   }
 
   .top {
