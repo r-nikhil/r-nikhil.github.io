@@ -4,7 +4,7 @@ title: Thoughts
 description: Short things I posted on X.
 ---
 {% assign this_year = site.time | date: "%Y" %}
-<div class="tt">
+<div class="tt" data-n="{{ site.data.thoughts | size }}">
   {% for x in site.data.thoughts %}{% assign first = x.posts | first %}{% assign n = x.posts | size %}{% assign y = x.date | date: "%Y" %}
   <article class="tt-card{% if n > 1 %} is-thread{% endif %}">
     <a class="tt-x" href="{{ first.url | escape }}" target="_blank" rel="noopener" aria-label="{{ x.title | escape }} on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><svg class="tt-ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>

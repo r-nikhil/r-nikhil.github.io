@@ -61,7 +61,12 @@ html {
   background: var(--bg);
 }
 
+/* the footer sits at the bottom of the window when a page is shorter than the screen */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
   font: 400 12px/15px var(--sans);
   letter-spacing: -.008em;
   color: var(--fg);
@@ -192,6 +197,8 @@ h1, h2, h3, h4, h5 {
 
 /* every page starts its first row at the same height (the old home-page spacer: 15px line + 48px row gap) */
 main.grid {
+  flex: 1 0 auto;
+  align-content: start;
   padding-top: 183px;
   padding-bottom: 96px;
   row-gap: 48px;
@@ -762,6 +769,21 @@ html:not(.seen) main > * {
   --card-line: color-mix(in srgb, var(--fg) 16%, var(--bg));
 }
 
+/* fewer than six thoughts share the full width (never fewer than three columns, so one card stays card-sized) */
+.tt[data-n="1"],
+.tt[data-n="2"],
+.tt[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tt[data-n="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tt[data-n="5"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .tt-card {
   --tlh: 18px;
   position: relative;
@@ -944,7 +966,8 @@ html:not(.seen) main > * {
 }
 
 @media (max-width: 68.75rem) {
-  .tt {
+  .tt,
+  .tt[data-n="5"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -1088,7 +1111,8 @@ html:not(.seen) main > * {
     margin-bottom: 4px;
   }
 
-  .tt {
+  .tt,
+  .tt[data-n] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 28px;
   }
