@@ -1,0 +1,160 @@
+# Thoughts page (/thoughts)
+#
+# The order of this list IS the order on the page: the first entry is the top-left card,
+# then left to right, row by row. To move a thought up, move its block up. Nothing is sorted.
+#
+# Each entry:
+#   title:  the bold line at the top of the card
+#   date:   the tweet's date, YYYY-MM-DD (shown as "2 Dec"; the year shows only for past years)
+#   posts:  one item per tweet. A single tweet has one item; a thread has one item per post, in order.
+#     url:  the tweet's link (the card and the X mark open the first one; each post opens its own)
+#     text: the tweet's text, copied once (the page never loads anything from X)
+#
+# Cards stop at 8 lines; anything longer gets "Read more". A thread shows its first post and
+# "Thread · N"; opening it shows the rest underneath.
+#
+
+- title: USD1 at 94 cents
+  date: 2026-11-28
+  posts:
+    - url: https://x.com/rnikhilcom/status/2126640743418569162
+      text: |-
+        A Trump-backed crypto project just lost 50% of its token value in 24 hours, triggered a stablecoin depeg, and had @justinsuntron call for delistings.
+
+        What is actually happening with @worldlibertyfi and USD1?
+
+        USD1 traded at 94 cents today. So who sold a dollar for 94 cents, and who bought it?
+
+        World Liberty (the Trump family's crypto company) has two coins. WLFI is its own token (think of it as the shares). USD1 is the stablecoin, backed by cash and money market funds held at BitGo.
+
+        WLFI is not part of those reserves.
+
+        From February to April, World Liberty put about 5 billion of its own WLFI on Dolomite (a lending app co-founded by one of its advisers 🚩) and borrowed stablecoins against it, including USD1.
+
+        In April they said if markets moved against them, they'd "simply supply more collateral".
+
+        WLFI slid all of Friday, from $0.042 to $0.036. At 20:09 UTC their reserve wallet pulled staked ETH out of Dolomite, sold 10,600 ETH and 1,378 mETH for about $20M, and put $19M of it into Dolomite.
+
+        EmberCN reckons they paid around $3,244 per ETH. They sold at about $1,659.
+
+        About eight hours later, at 04:30 UTC, WLFI fell from $0.035 to $0.021 in seven minutes. It bottomed at $0.0158 on Binance and now sits about 94% below its September 2025 peak.
+
+        What set it off? Nobody has pinned that down yet.
+
+        USD1 started slipping at 04:44. At 07:03 it touched $0.94 on Binance and spent about 70 minutes under 99 cents. That is the lowest it has ever traded, per CoinGecko.
+
+        Why would anyone sell a dollar for 94 cents?
+
+        Because swapping USD1 for real dollars goes through @BitGo, and BitGo offers that to institutions (market makers, exchanges, banks). If you hold USD1 on Binance, your way out is selling it to another trader.
+
+        Say you sold $10,000 of USD1 at the bottom. You got $9,400. A firm that can redeem buys it from you, sends it to BitGo and gets $10,000 back.
+
+        One of those firms was Jump Crypto. It pulled USD1 off Binance, Bybit and Gate and sent about $70M of it to BitGo between 05:51 and 07:51 UTC, on Ethereum alone.
+
+        Jump, I assume, had a good Saturday.
+
+        Buying like that is what pulls a peg back. USD1 was at 99.5 cents by 08:00 and 99.9 by 11:00.
+
+        Justin Sun posted at 07:24, 20 minutes after the bottom, accusing World Liberty of fraud and asking exchanges to delist WLFI and USD1. (He is suing them and they are suing him back.)
+
+        So what broke? Nobody has shown anything wrong with USD1's reserves.
+
+        WLFI falls -> the loan gets riskier -> World Liberty sells real assets to defend it -> people see the treasury sweating -> they dump anything with the logo, dollar coin included.
+
+        USD1 lost 27% of its supply in the month before today, while stablecoins overall lost 6%. People were leaving before the depeg. My guess at why:
+
+        - In February, roughly 87% of USD1 sat on Binance (per Forbes). Binance just spent four weeks recovering from a massive hot-wallet hack (and World Liberty froze $27M of USD1 linked to it).
+
+        - A messy legal war with Justin Sun over frozen wallets, plus an April proposal to start unlocking 62 billion locked WLFI tokens after early buyers threatened to sue.
+
+        - With crypto sentiment in the gutter and billions leaving ETFs, traders tend to ditch smaller, headline-heavy stablecoins first.
+
+        People lost confidence in the brand. USD1 holders don't separate "World Liberty is under pressure" from "USD1's reserves are fine" and get rid of both instead.
+
+- title: Nobody is front-running Season 3
+  date: 2026-11-25
+  posts:
+    - url: https://x.com/rnikhilcom/status/2125565072785146016
+      text: |-
+        Everyone sees @wintermute_t and Abraxas unstaking HYPE and assumes they have insider info that Season 3 is coming.
+
+        A massive new airdrop, fresh token supply hitting the market, and a price dump they’re trying to front-run.
+
+        We went through the on-chain data to figure out what the hell is actually happening.
+
+        Start with Abraxas, the bigger exit.
+
+        Its @Lighter_xyz API key leaked last week and it lost $10.4M USDC. Within days it closed ~$200M of Hyperliquid positions, moved $109M USDC to Binance, and queued its last 219K HYPE out of staking. Yesterday that HYPE hit Binance.
+
+        Look at how it exited: it sold spot and closed its HYPE shorts at the same time. Those two legs cancel out. A fund expecting new supply keeps the short. Abraxas dropped both sides. That's a firm that just got hacked pulling capital back to one venue after a $530M+ profit run on Hyperliquid over two years. It's about operational risk, not what HYPE does next.
+
+        Now look at Wintermute. It queued 150K HYPE (~$8.7M) to unstake.
+
+        Wintermute is a market maker—to them, HYPE is inventory to trade, not a directional bet. Earlier this year, when @multicoin, Galaxy, and @SeliniCapital queued ~$150M of HYPE to unstake, Wintermute was the biggest net buyer on the other side.
+
+        Over the last month it has also been winning ~76% of @HyperliquidX's priority data auctions.
+
+        YOU DON'T PAY FOR SPEED ON AN EXCHANGE YOU'RE ABOUT TO LEAVE.
+
+        So why unstake? Staking HYPE pays ~2.2% a year, locked behind a 7-day exit queue. When spot is down ~8% today and perp funding flips negative, hedging staked HYPE bleeds money. In a market like this, liquid inventory is worth way more than 2.2%.
+
+        As for Season 3: nothing has been announced. No snapshot, no criteria. "Season 3" mostly went viral because Machi was promoting a memecoin called S3. @Polymarket has a Season 3 airdrop this year at ~5%.
+
+        The supply overhang is real. It just isn't a secret. ~9.9M HYPE unlocks to core contributors on Dec 6, about 66x what Wintermute pulled out, and ~389M HYPE is still unminted for future emissions. All of it is public.
+
+        You don't need a Season 3 conspiracy to explain why desks are managing risk.
+
+- title: RFQ comes full circle
+  date: 2026-11-21
+  posts:
+    - url: https://x.com/rnikhilcom/status/2124107518385574117
+      text: |-
+        One of the best critiques of the RFQ model comes from @chameleon_jeff
+
+        RFQ is supposed to let makers quote hard to quote books for retail mainly. But on-chain, nobody can prove they're retail.
+
+        So his team asked makers for quotes that stayed valid for 60 to 90 seconds, waited to see where the price went, and only executed the ones that had moved in their favour. Obv, makers cut them off and they had to rotate wallets.
+
+        The fix is to give makers last look. But then retail loses the reason to use RFQ in the first place.
+
+        This is precisely why you get shittier fills on @Kalshi if you change your account ID for parlays. New accounts get worse fills compared to losing accounts. Makers can give you better prices if they know who you are.
+
+        funnily we have come full circle and this whole RFQ thing is like sportsbooks cutting off winners haha
+    - url: https://x.com/rnikhilcom/status/2124107687436951718
+      text: "the jeff pod: youtube.com/watch?v=HqCksxcX49w"
+
+- title: India exports RL environments
+  date: 2026-11-14
+  posts:
+    - url: https://x.com/rnikhilcom/status/2121538943942263266
+      text: |-
+        India is becoming the world’s exporter of RL environments.
+
+        Edtechs sell environments their students build. Quick commerce sells warehouse robotics data and buying data. Home services sells robotics data. Healthcare companies selling health data.
+
+        We may have lost Infosys and TCS to AI. But until labs reach RSI, data is India’s next billion-dollar export.
+
+- title: WhatsApp uncles beat Hyperliquid
+  date: 2026-10-29
+  posts:
+    - url: https://x.com/rnikhilcom/status/2115828468927598989
+      text: |-
+        WhatsApp uncles beat Hyperliquid on the biggest IPO in Indian history.
+
+        Jio Platforms was the biggest IPO in Indian history. Listed 2 days ago. ₹30,213 cr raised, 22x subscribed.
+
+        Five days before it listed, @tradexyz put a JIO perp live on @HyperliquidX.
+
+        That meant anyone with a crypto wallet could go long or short India's largest telecom before most Indians could buy a single share.
+
+        Does it mean Indian stocks have gone global, and onchain eats regulated derivatives?
+
+        tl;dr
+
+        - trade[XYZ] runs 141 markets. JIO is #71 by volume
+        - People are shorting JIO on trade[XYZ] and they can’t take the other side on Indian regulated exchanges
+        - Shorts are paying 400%+ annualised to longs
+        - Jio perps mostly trade on Indian hours, not global hours
+        - WhatsApp grey market IPO pricing ability > onchain order book
+
+        The full article (4 min read) is on X.

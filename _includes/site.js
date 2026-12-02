@@ -32,6 +32,59 @@
     addEventListener("scroll",function(){if(!busy)busy=requestAnimationFrame(mark)},{passive:true});
     mark();
   }
+  /* thoughts: Read more and threads open by growing the card on the page-change curve; the rows below follow */
+  var cards=d.querySelectorAll(".tt-card");
+  if(cards.length){
+    var still=matchMedia("(prefers-reduced-motion: reduce)");
+    /* a single post shows Read more only when its text is taller than the 8 lines the card allows */
+    /* (a thread always has its button; it only gets the fade when its first post is that long) */
+    function measure(){each(cards,function(c){
+      if(c.classList.contains("is-open"))return;
+      var bd=c.querySelector(".tt-bd"),long=bd.scrollHeight>bd.clientHeight+2;
+      c.classList.toggle("is-clamped",long);
+      if(!c.classList.contains("is-thread"))c.querySelector(".tt-more").hidden=!long;
+    })}
+    measure();
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(measure);
+    /* a width change ends any running open or close at once, then the cards are measured again */
+    addEventListener("resize",function(){
+      each(cards,function(c){c.getAnimations({subtree:true}).forEach(function(a){a.finish()})});
+      clearTimeout(measure.t);measure.t=setTimeout(measure,150);
+    });
+    d.addEventListener("click",function(e){
+      var b=e.target.closest&&e.target.closest(".tt-more");
+      if(!b)return;
+      var c=b.closest(".tt-card"),bd=c.querySelector(".tt-bd"),label=b.querySelector("span");
+      /* the button holds the state: during a close the card keeps is-open until the height has shrunk */
+      var open=b.getAttribute("aria-expanded")!=="true",thread=c.classList.contains("is-thread");
+      /* read the height on screen before stopping a running animation, so a reversal starts from there */
+      var from=bd.offsetHeight;
+      c.getAnimations({subtree:true}).forEach(function(a){a.cancel()});
+      c.classList.toggle("is-open",open);
+      var to=bd.offsetHeight;
+      b.setAttribute("aria-expanded",open);
+      label.textContent=thread?(open?"Collapse":"Thread · "+b.dataset.n):(open?"Show less":"Read more");
+      if(still.matches){if(!open)measure();return}
+      /* while closing, the open layout stays in place until the height has shrunk */
+      if(!open)c.classList.add("is-open");
+      var a=bd.animate([{height:from+"px"},{height:to+"px"}],{duration:open?520:380,easing:open?"cubic-bezier(.76,0,.24,1)":"cubic-bezier(.23,1,.32,1)"});
+      if(thread){
+        var rest=[].slice.call(c.querySelectorAll(".tt-p")).slice(1);
+        rest.forEach(function(p,i){
+          if(open)p.animate([{opacity:0,transform:"translateY(8px)",filter:"blur(2px)"},{opacity:1,transform:"none",filter:"none"}],{duration:520,delay:120+i*70,easing:"cubic-bezier(.23,1,.32,1)",fill:"backwards"});
+          else p.animate([{opacity:1},{opacity:0}],{duration:160,easing:"ease-out",fill:"forwards"});
+        });
+      }
+      /* after a close: drop the faded posts' animations and measure again (the width may have changed while open);
+         after an open the posts keep rising on their own delays */
+      a.onfinish=function(){
+        if(open)return;
+        c.classList.remove("is-open");
+        c.getAnimations({subtree:true}).forEach(function(x){if(x!==a)x.cancel()});
+        measure();
+      };
+    });
+  }
   d.addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("button");
     if(!b)return;

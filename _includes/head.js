@@ -4,8 +4,8 @@
   function theme(){var t;try{t=localStorage.theme}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
   theme();
   try{if(ss.seen)r.className="seen";ss.seen=1}catch(e){}
-  /* slide direction: Writing sits left of About, and any post sits to the right of both */
-  function rank(u){var p=new URL(u,location.href).pathname;return p=="/"?0:/^\/about/.test(p)?1:2}
+  /* slide direction: Writing, Thoughts and About sit left to right, and any post sits to the right of all three */
+  function rank(u){var p=new URL(u,location.href).pathname;return p=="/"?0:/^\/thoughts/.test(p)?1:/^\/about/.test(p)?2:3}
   function dir(from,to,a){
     var back=rank(to)<rank(from);
     /* browser Back and Forward follow the history order, whatever the pages are */
