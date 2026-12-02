@@ -36,6 +36,9 @@
   var cards=d.querySelectorAll(".tt-card");
   if(cards.length){
     var still=matchMedia("(prefers-reduced-motion: reduce)");
+    /* links to X open in a new tab on computers; on phones they open in place, which is the tap iOS and Android
+       hand to the X app when it is installed (otherwise x.com loads in the browser) */
+    if(matchMedia("(hover: none) and (pointer: coarse)").matches)each(d.querySelectorAll('.tt-card a[target="_blank"]'),function(a){a.removeAttribute("target")});
     /* a single post shows Read more only when its text is taller than the 8 lines the card allows */
     /* (a thread always has its button; it only gets the fade when its first post is that long) */
     function measure(){each(cards,function(c){

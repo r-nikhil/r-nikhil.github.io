@@ -49,7 +49,7 @@
 
         Why would anyone sell a dollar for 94 cents?
 
-        Because swapping USD1 for real dollars goes through @BitGo, and BitGo offers that to institutions (market makers, exchanges, banks). If you hold USD1 on Binance, your way out is selling it to another trader.
+        Because swapping USD1 for real dollars goes through @BitGo , and BitGo offers that to institutions (market makers, exchanges, banks). If you hold USD1 on Binance, your way out is selling it to another trader.
 
         Say you sold $10,000 of USD1 at the bottom. You got $9,400. A firm that can redeem buys it from you, sends it to BitGo and gets $10,000 back.
 
@@ -107,7 +107,7 @@
 
         Wintermute is a market maker—to them, HYPE is inventory to trade, not a directional bet. Earlier this year, when @multicoin, Galaxy, and @SeliniCapital queued ~$150M of HYPE to unstake, Wintermute was the biggest net buyer on the other side.
 
-        Over the last month it has also been winning ~76% of @HyperliquidX's priority data auctions.
+        Over the last month it has also been winning ~76% of @HyperliquidX 's priority data auctions.
 
         YOU DON'T PAY FOR SPEED ON AN EXCHANGE YOU'RE ABOUT TO LEAVE.
 
@@ -136,7 +136,7 @@
 
         funnily we have come full circle and this whole RFQ thing is like sportsbooks cutting off winners haha
     - url: https://x.com/rnikhilcom/status/2124107687436951718
-      text: "the jeff pod: youtube.com/watch?v=HqCksxcX49w"
+      text: "the jeff pod: youtube.com/watch?v=HqCksxcX49w&t=3072s"
 
 - title: "Let it crash"
   date: 2023-05-17
@@ -178,7 +178,7 @@
         Binance still peacefully allowing p2p crypto transfers/purchases with no KYC(for Indians) and we have Indian CEX implementing 1% on every trade lol.
         Guess not having a HQ makes you immune to regulation
       images:
-        - /assets/thoughts/1725246371903725636-1.jpg
+        - /assets/thoughts/1725246371903725636-1.webp
     - url: https://x.com/rnikhilcom/status/1725246611058573806
       text: |-
         fwiw, this unregulated p2p stuff is akin to how the illegal betting apps(mahadev, reddy anna betting) used to launder funds and scam folks.
@@ -206,7 +206,7 @@
       text: |-
         While quantisation is by far the most general optimisation method, knowledge distillation(Alpaca), low-rank factorisation(QLoRA) and pruning are other methods people use to speed up models.
       images:
-        - /assets/thoughts/1737483323356701049-1.jpg
+        - /assets/thoughts/1737483323356701049-1.webp
 
 - title: "GPUs are trucks"
   date: 2023-12-20
@@ -241,7 +241,7 @@
   posts:
     - url: https://x.com/rnikhilcom/status/2115828468927598989
       text: |-
-        WhatsApp uncles beat Hyperliquid on the biggest IPO in Indian history.
+        WhatsApp uncles beat Hyperliquid on the biggest IPO in Indian history
 
         Jio Platforms was the biggest IPO in Indian history. Listed 2 days ago. ₹30,213 cr raised, 22x subscribed.
 
@@ -274,8 +274,8 @@
         download here:
         huggingface.co/rnikhilcom/Inkling-2-Mini-tweet-writer-GGUF
       images:
-        - /assets/thoughts/2128147443107946673-1.jpg
-        - /assets/thoughts/2128147443107946673-2.jpg
+        - /assets/thoughts/2128147443107946673-1.webp
+        - /assets/thoughts/2128147443107946673-2.webp
 
 - title: "Who bids Bitcoin back to 100K?"
   date: 2026-11-24
@@ -388,7 +388,7 @@
 
         The resolution criteria shouldn't have these many gotchas imo.
       images:
-        - /assets/thoughts/1992650534130700694-1.jpg
+        - /assets/thoughts/1992650534130700694-1.webp
 
 - title: "Prediction markets have a demand problem"
   date: 2025-08-25
@@ -407,7 +407,7 @@
       text: |-
         been 2 months since the codex launch and its crazy to see it has generated 650k public PRs with about 90% of them being merged. the scale is just absurd
       images:
-        - /assets/thoughts/1945449902580109467-1.jpg
+        - /assets/thoughts/1945449902580109467-1.webp
     - url: https://x.com/rnikhilcom/status/1945449935673213088
       text: |-
         data from: prarena.ai
@@ -450,7 +450,7 @@
       text: |-
         Why send your query to one model when you can query multiple models at the same time and then ask a judge model to synthesize a final response?
       images:
-        - /assets/thoughts/1871243280538845225-1.jpg
+        - /assets/thoughts/1871243280538845225-1.webp
     - url: https://x.com/rnikhilcom/status/1871245182689214562
       text: |-
         Play with it on: llm-consortium.rnikhil.com
@@ -466,8 +466,8 @@
 
         its a lot of fun. you can setup rap battles between random two people, make gandalf and terminator debate the meaning of life. etc etc
       images:
-        - /assets/thoughts/1866149851056242723-1.jpg
-        - /assets/thoughts/1866149851056242723-2.jpg
+        - /assets/thoughts/1866149851056242723-1.webp
+        - /assets/thoughts/1866149851056242723-2.webp
     - url: https://x.com/rnikhilcom/status/1866150061799018542
       text: |-
         be descriptive in your character details. give some sample messages on how you want it to respond etc. give very strict do and donts.
@@ -512,3 +512,18 @@
     - url: https://x.com/rnikhilcom/status/1741381249413841017
       text: |-
         Veritasium made a video on the prisoner's dilemma recently too: youtube.com/watch?v=mScpHTIi-kM
+
+- title: "Fractional shares for first-timers"
+  date: 2023-05-30
+  posts:
+    - url: https://x.com/rnikhilcom/status/1663620923638054912
+      text: |-
+        Interesting insight from the India notes substack. The no. of units of the stock is an important metric for folks even though it doesn't matter. Common misconception among first time investors but platforms should provide more fractional investing options to solve for this
+      images:
+        - /assets/thoughts/1663620923638054912-1.webp
+    - url: https://x.com/rnikhilcom/status/1663621011017977857
+      text: |-
+        Or educate them.
+    - url: https://x.com/rnikhilcom/status/1663622088488521728
+      text: |-
+        Their substack is filled with a lot of interesting interviews. Must read for any consumer biz operator in India.
