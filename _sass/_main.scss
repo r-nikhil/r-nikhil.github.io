@@ -1,10 +1,8 @@
-/* optional: if Inter is not ready within about 100 ms the page keeps the matched fallback below for that visit and the
-   next page uses Inter from the cache, so text never rewraps or moves when the font arrives (the roman file is preloaded) */
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 400 600;
-  font-display: optional;
+  font-display: swap;
   src: url(/assets/fonts/inter-roman.woff2) format("woff2");
 }
 
@@ -12,7 +10,7 @@
   font-family: "Inter";
   font-style: italic;
   font-weight: 400 600;
-  font-display: optional;
+  font-display: swap;
   src: url(/assets/fonts/inter-italic.woff2) format("woff2");
 }
 
