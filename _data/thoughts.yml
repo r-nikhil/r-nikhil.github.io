@@ -11,6 +11,7 @@
 #   posts:  one item per tweet. A single tweet has one item; a thread has one item per post, in order.
 #     url:  the tweet's link (the card and the X mark open the first one; each post opens its own)
 #     text: the tweet's text, copied once (the page never loads anything from X)
+#     images: optional list of image files from the post, saved under /assets/thoughts/; shown as small thumbnails
 #
 # Each row fills the page width: cards share it by their width weight, so a row holds about 4 to 5 cards.
 # Cards stop at 8 lines (11 for the widest); anything longer gets "Read more". A thread shows its first post and
@@ -74,6 +75,17 @@
 
         People lost confidence in the brand. USD1 holders don't separate "World Liberty is under pressure" from "USD1's reserves are fine" and get rid of both instead.
 
+- title: "A $100 debt or a $100 bet"
+  date: 2026-11-02
+  posts:
+    - url: https://x.com/rnikhilcom/status/2117253802122510649
+      text: |-
+        you shouldnt take it if the expected utility of a risky bet is lower than the utility of its expected value for you.
+
+        - if you are risk neutral - it doesnt matter. you are indifferent and both are the same
+        - if you are risk averse(most people are) - you should demand a risk premium (coin flip with 220 for heads and 0 for tails). the larger the variance(or more concave the utility function where the extra money doesnt matter) - the higher the premium you should demand for it
+        - if you are a risk seeking - you should take the coin flip and also you should come trade on app.agara.xyz
+
 - title: Nobody is front-running Season 3
   date: 2026-11-25
   posts:
@@ -126,6 +138,93 @@
     - url: https://x.com/rnikhilcom/status/2124107687436951718
       text: "the jeff pod: youtube.com/watch?v=HqCksxcX49w"
 
+- title: "Let it crash"
+  date: 2023-05-17
+  posts:
+    - url: https://x.com/rnikhilcom/status/1658586009557254144
+      text: |-
+        The way isolated processes can be created and managed allows for the "let it crash" ideology in Erlang. Example, when you visit a Phoenix Framework site, you have your own process.
+    - url: https://x.com/rnikhilcom/status/1658586067283369984
+      text: |-
+        If I was visiting the same site and encountered a state that crashed my process your process would be unaffected. The "exception" would only affect me until you ran into the same state that caused the crash.
+    - url: https://x.com/rnikhilcom/status/1658586278676385792
+      text: |-
+        The developer could fix the bug and soft start the entire application without affecting your process. This isn't possible because of the language per se but really because of the entire Erlang ecosystem around fault tolerance.
+    - url: https://x.com/rnikhilcom/status/1658586697012051968
+      text: |-
+        Some example scenarios explaining the fault tolerance first principle thinking with Erlang folks
+    - url: https://x.com/rnikhilcom/status/1658587235908763648
+      text: |-
+        Something worth exploring in RMG as well. Fault tolerance, uptime and concurrency are some important problems. I don't see anybody building/solving for this though unfortunately
+    - url: https://x.com/rnikhilcom/status/1658587874336428037
+      text: |-
+        Reference: news.ycombinator.com/item?id=35966890
+
+- title: "Real estate never drops"
+  date: 2023-06-09
+  posts:
+    - url: https://x.com/rnikhilcom/status/1666918664069853184
+      text: |-
+        Think real estate investors have massive sunk cost bias. Was looking at some real estate data and prices ONLY stay flat during bear markets (lower sales thought) but never drop.
+    - url: https://x.com/rnikhilcom/status/1666919036826025985
+      text: |-
+        Owners prefer to deal with downturns by simply hoping to ride it out. Maybe a cultural thing but did not see prices drop sharply at all for even a year or two
+
+- title: "Binance P2P and the 1% tax"
+  date: 2023-11-17
+  posts:
+    - url: https://x.com/rnikhilcom/status/1725246371903725636
+      text: |-
+        Binance still peacefully allowing p2p crypto transfers/purchases with no KYC(for Indians) and we have Indian CEX implementing 1% on every trade lol.
+        Guess not having a HQ makes you immune to regulation
+      images:
+        - /assets/thoughts/1725246371903725636-1.jpg
+    - url: https://x.com/rnikhilcom/status/1725246611058573806
+      text: |-
+        fwiw, this unregulated p2p stuff is akin to how the illegal betting apps(mahadev, reddy anna betting) used to launder funds and scam folks.
+
+- title: "Where did the hackers go?"
+  date: 2023-11-19
+  posts:
+    - url: https://x.com/rnikhilcom/status/1726144937673306264
+      text: |-
+        For some reason the SWEs I meet are the least enthusiastic hackers. Entirely unwilling to do any coding beyond leetcode and office work. Have no curiosity beyond their niche and disinterested in improving their skillset unless it gives them a promotion.
+    - url: https://x.com/rnikhilcom/status/1726145410069143562
+      text: |-
+        Perhaps the demands of a professional environment have obscured their initial passion for the craft. Could be more fulfilling to maintain it as a personal pursuit or hobby.
+
+- title: "Quantisation, simply"
+  date: 2023-12-20
+  posts:
+    - url: https://x.com/rnikhilcom/status/1737483317400764902
+      text: |-
+        Quantisation is quite straightforward. Its just a technique to reduce the computation/memory cost of running inference of models. You trade off some performance of the model in return for efficiency. Its basically like rounding off the weights/biases to simplify calculations.
+    - url: https://x.com/rnikhilcom/status/1737483320361906478
+      text: |-
+        For example, one of the popular quantisation case is "float32" > "int8". 32-bit float can represent numbers from approximately 1.4×10⁻⁴⁵ to 3.4×10³⁸ with up to 7 decimals but whereas int8 is limited between -128 and 127 for signed, or 0 to 255 for unsigned.
+    - url: https://x.com/rnikhilcom/status/1737483323356701049
+      text: |-
+        While quantisation is by far the most general optimisation method, knowledge distillation(Alpaca), low-rank factorisation(QLoRA) and pruning are other methods people use to speed up models.
+      images:
+        - /assets/thoughts/1737483323356701049-1.jpg
+
+- title: "GPUs are trucks"
+  date: 2023-12-20
+  posts:
+    - url: https://x.com/rnikhilcom/status/1737485177398440018
+      text: |-
+        GPUs are like trucks. Lot of bandwidth but poor latency.
+        It solves for latency limits through thread parallelism and multiple register memories attached to multiple stream processors(SM)
+    - url: https://x.com/rnikhilcom/status/1737485180405682539
+      text: |-
+        Since you can store lot of data in L1 caches (before of register memory for every SM), matrix multiplication uses a bunch of pre stored stuff. Split up smaller matrix and store to eventually do computations with said matrices at crazy high speeds
+    - url: https://x.com/rnikhilcom/status/1737485183236948384
+      text: |-
+        CPU is like a race car. High latency but limited bandwidth. L1 cache (register memory) which is small and easy to access and close to the processor core.  GPU is good for DL because 1) high bandwidth main memory  2) parallel threads for faster memory 3) large programmable L1
+    - url: https://x.com/rnikhilcom/status/1737485186240074013
+      text: |-
+        Tensor Cores are most important, followed by memory bandwidth of a GPU, the cache hierarchy, and only then FLOPS of a GPU.
+
 - title: India exports RL environments
   date: 2026-11-14
   posts:
@@ -161,3 +260,255 @@
         - WhatsApp grey market IPO pricing ability > onchain order book
 
         The full article (4 min read) is on X.
+
+- title: "Inkling on my Mac for $2"
+  date: 2026-12-02
+  posts:
+    - url: https://x.com/rnikhilcom/status/2128147443107946673
+      text: |-
+        This is pretty cool
+        I loved this but the weights weren't downloadable so I retrained it on @tinkerapi for $2
+
+        Then merged the lora, made a gguf, and now it runs locally on my mac with @ollama at ~27 tok/sec
+
+        download here:
+        huggingface.co/rnikhilcom/Inkling-2-Mini-tweet-writer-GGUF
+      images:
+        - /assets/thoughts/2128147443107946673-1.jpg
+        - /assets/thoughts/2128147443107946673-2.jpg
+
+- title: "Who bids Bitcoin back to 100K?"
+  date: 2026-11-24
+  posts:
+    - url: https://x.com/rnikhilcom/status/2125298399109169269
+      text: |-
+        A founder friend who did well last cycle gave me a sobering take: the next crypto bull market might never materialize.
+
+        - Institutions aren't bullish anymore
+        -  Retail is getting burned by the very people supposed to onboard them: Ansem, Kimchi, and the rest.
+        - Most people scared to keep money onchain any more due to the rise in cybersecurity risk due to AI
+        - Quantum fears (low probability) but still real
+        - US stocks having all the volatility and attention ⬇️
+
+        Who's going to bid Bitcoin back to 100K?
+
+- title: "Asia had the worse week"
+  date: 2026-11-20
+  posts:
+    - url: https://x.com/rnikhilcom/status/2123856887796105354
+      text: |-
+        It was a bad week for US equities.
+        Asia had a historic one.
+
+        Taiwan’s Taiex fell 17.5% this week, its steepest weekly decline since 1990.
+        TSMC fell 14.9% in Taipei, its worst week since October 1997.
+
+        Asia today:
+
+        Taiex −6.2%
+        Samsung Electronics −7.0%
+        KOSPI −5.2%
+        Nikkei −5.1%
+
+        Feeling less bad about my bags.
+
+- title: "SEBI caps and Indian perps"
+  date: 2026-11-18
+  posts:
+    - url: https://x.com/rnikhilcom/status/2122989781374083259
+      text: |-
+        When I wrote this I kept asking what would make Indian stocks actually take off on Hyperliquid.
+
+        Today’s Reuters report might be part of the answer. SEBI is looking at caps on leveraged stock buying, stock by stock.
+
+        One of the stocks named for heavy margin ownership? Jio.
+
+        Korea tightened leveraged products. Korea’s SK Hynix is now the #1 market on trade[XYZ].
+
+        Bullish on tradexyz and HIP4.
+
+        Also Indian builders like @BL_labs_xyz .
+
+- title: "Codex found his bitcoin"
+  date: 2026-11-14
+  posts:
+    - url: https://x.com/rnikhilcom/status/2121632121714516423
+      text: |-
+        true story: a friend bought bitcoin ~10 years ago on some sketchy site that’s long dead. he did not remember which site, which wallet, or where the keys went.
+
+        so he told codex to find his bitcoin. gave some vague details.
+
+        it dug up an old file buried on his disk with the purchase details.
+
+        he’s given his agent his whole digital life. so have i. yes, more attack surface. but people in my friend group are getting very ai-assistant-pilled.
+
+- title: "What crypto should actually worry about"
+  date: 2026-11-10
+  posts:
+    - url: https://x.com/rnikhilcom/status/2120157348891431350
+      text: |-
+        what crypto bros are worried about: memecoin scammers being exposed. democrats coming after crypto companies. devs leaving for ai
+
+        what they should really worry about: the guy who bought the bitcoin top 5 years ago is sitting on gains lower than treasury yield while everyday worrying about when he would get hacked
+
+- title: "What Kalshi employees root for"
+  date: 2026-11-03
+  posts:
+    - url: https://x.com/rnikhilcom/status/2117664426761588795
+      text: |-
+        genuinely wondering what @Kalshi and @Polymarket employees are rooting for tonight
+
+        dems win like the markets are saying and you get validated, but now you probably get more people in congress who want to regulate you. or the markets are wrong and you keep the friendlier regulators but look stupid
+
+        interesting day for them
+
+- title: "Prediction markets are the news"
+  date: 2026-11-03
+  posts:
+    - url: https://x.com/rnikhilcom/status/2117662568127033386
+      text: |-
+        i know i am in a bubble but it’s kinda funny that the way a lot of us follow elections now isn’t tv news or exit polls. it’s refreshing kalshi and polymarket
+
+        only true for the US right now but it’ll be true everywhere soon. people can keep saying prediction markets are just sports and crypto, but for a lot of people globally it is just: news
+
+- title: "Pluribus over DeepStack"
+  date: 2026-07-01
+  posts:
+    - url: https://x.com/rnikhilcom/status/2072302500162785478
+      text: |-
+        Deepstack is just the first efficient runtime solver for HU. Plus having read the paper and reimplemented some of the core CFR from scratch, and seeing the game trees they allowed, I would say Pluribus is just a much better breakthrough in real time search than this. Plus RL on tick data is not new too :-|
+
+- title: "Resolution criteria gotchas"
+  date: 2025-11-23
+  posts:
+    - url: https://x.com/rnikhilcom/status/1992650534130700694
+      text: |-
+        gemini official release blog says it does 45.8% on HLE with tools. But the scale HLE leaderboard doesn't list the model version (deepthink or with tools).
+        So, this question still trades at 40c while any reasonable retail user can misinterpret and buy these shares.
+
+        The resolution criteria shouldn't have these many gotchas imo.
+      images:
+        - /assets/thoughts/1992650534130700694-1.jpg
+
+- title: "Prediction markets have a demand problem"
+  date: 2025-08-25
+  posts:
+    - url: https://x.com/rnikhilcom/status/1960053708009726456
+      text: |-
+        THIS 100%
+        there is a fundamental demand side problem and liquidity on long dated events is peanuts today and volume if you remove crypto and sports is negligent.
+
+        you can make new interfaces, you can add leverage, but you still have to first solve for the fundamentals first
+
+- title: "650k Codex PRs"
+  date: 2025-07-16
+  posts:
+    - url: https://x.com/rnikhilcom/status/1945449902580109467
+      text: |-
+        been 2 months since the codex launch and its crazy to see it has generated 650k public PRs with about 90% of them being merged. the scale is just absurd
+      images:
+        - /assets/thoughts/1945449902580109467-1.jpg
+    - url: https://x.com/rnikhilcom/status/1945449935673213088
+      text: |-
+        data from: prarena.ai
+
+- title: "Poker tasks for an AI agent"
+  date: 2025-07-03
+  posts:
+    - url: https://x.com/rnikhilcom/status/1940837856278401458
+      text: |-
+        As an ex poker player, I’ve actually thought about this a lot. Asking it for GTO solutions to spots is obviously useless like PLO final table extremely skewed stack sizes and come up with preflop strategy or Opponent goes all in every hand. What range to call off type questions
+    - url: https://x.com/rnikhilcom/status/1940838741465325780
+      text: |-
+        Asking it questions which test multi step reasoning like 1)opponent bet big every time a certain runout happened (flush completes on river). This time opponent bet big when straight came on the river. We have a blocker.
+        What should we do
+    - url: https://x.com/rnikhilcom/status/1940839248669937879
+      text: |-
+        Basically questions where we can look at the reasoning chain or how multiple agents (theory agent, hand reading agent, bet sizing agent etc) come and work together to come up with a strategy
+    - url: https://x.com/rnikhilcom/status/1940839373731516424
+      text: |-
+        My hunch is that it won’t make much sense compared to Nash equilibrium solutions but interesting experiment nonetheless @AravSrinivas
+
+- title: "Stream function calls whole"
+  date: 2025-05-13
+  posts:
+    - url: https://x.com/rnikhilcom/status/1922323660636926236
+      text: |-
+        when building voice agents, you typically stream llm responses for speed. but function calls need the full message before they can execute. Model providers should update their streaming apis to deliver function calls as complete chunks while streaming everything else normally
+
+- title: "Short is harder than long"
+  date: 2025-03-11
+  posts:
+    - url: https://x.com/rnikhilcom/status/1899528806752481397
+      text: |-
+        making a ppt after almost 8-9 years and the first thing i realized was how hard it is to distill a long form thesis into a single slide. Writing shorter and good content is much harder than long form+ good content.
+
+- title: "Ask many models, then a judge"
+  date: 2024-12-23
+  posts:
+    - url: https://x.com/rnikhilcom/status/1871243280538845225
+      text: |-
+        Why send your query to one model when you can query multiple models at the same time and then ask a judge model to synthesize a final response?
+      images:
+        - /assets/thoughts/1871243280538845225-1.jpg
+    - url: https://x.com/rnikhilcom/status/1871245182689214562
+      text: |-
+        Play with it on: llm-consortium.rnikhil.com
+
+- title: "An LLM backroom simulator"
+  date: 2024-12-09
+  posts:
+    - url: https://x.com/rnikhilcom/status/1866149851056242723
+      text: |-
+        made a simple llm backroom simulator.
+
+        give the AI agents a name and personality and then watch them get lost talking to each other.
+
+        its a lot of fun. you can setup rap battles between random two people, make gandalf and terminator debate the meaning of life. etc etc
+      images:
+        - /assets/thoughts/1866149851056242723-1.jpg
+        - /assets/thoughts/1866149851056242723-2.jpg
+    - url: https://x.com/rnikhilcom/status/1866150061799018542
+      text: |-
+        be descriptive in your character details. give some sample messages on how you want it to respond etc. give very strict do and donts.
+
+        current its bring your own key.
+
+        You can visit it on : simulator.rnikhil.com
+    - url: https://x.com/rnikhilcom/status/1866198492890509633
+      text: |-
+        the spaghetti code running this: replit.com/@NikhilR24/BackroomChatSim
+
+- title: "The biggest infra project ever"
+  date: 2024-05-24
+  posts:
+    - url: https://x.com/rnikhilcom/status/1793985311137321066
+      text: |-
+        found out today that msft is currently doing the biggest infra project that humanity has ever seen. yes, i looked up the most expensive dams, space programs and even rail networks. They are nothing compared to how much they are blowing on datacenters. damn damn damn..
+
+- title: "From Tor nodes to Farcaster hubs"
+  date: 2024-01-09
+  posts:
+    - url: https://x.com/rnikhilcom/status/1744489016857096554
+      text: |-
+        as a college kid, running and maintaining a tor node(not ballsy enough for an exit node) was the coolest thing you can do for online privacy. Tonight i am giving @farcaster_xyz hubs a try. Lets see how much fun this is
+
+- title: "Oblivious transfer"
+  date: 2024-01-05
+  posts:
+    - url: https://x.com/rnikhilcom/status/1743004417501155717
+      text: |-
+        blows my mind that this is even possible:
+        en.m.wikipedia.org/wiki/Oblivious_transfer
+
+        oblivious transfer protocol is a type of protocol in which a sender transfers one of potentially many pieces of information to a receiver, but remains oblivious as to what piece (if any) has been transferred.
+
+- title: "Tit for tat"
+  date: 2023-12-31
+  posts:
+    - url: https://x.com/rnikhilcom/status/1741381084347007202
+      text: |-
+        Reminds me of this experiment in game theory run by Robert Axelrod: en.wikipedia.org/wiki/Tit_for_tat where the "tit for tat" was able to outperform more sinister/evil strategies
+    - url: https://x.com/rnikhilcom/status/1741381249413841017
+      text: |-
+        Veritasium made a video on the prisoner's dilemma recently too: youtube.com/watch?v=mScpHTIi-kM

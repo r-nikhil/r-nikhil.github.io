@@ -854,6 +854,11 @@ html:not(.seen) main > * {
   max-height: none;
 }
 
+/* a thread whose first post has images shows that whole first post, pictures included */
+.tt-card.has-img .tt-bd {
+  max-height: none;
+}
+
 .tt-p {
   position: relative;
   padding-right: 6px;
@@ -894,6 +899,27 @@ html:not(.seen) main > * {
   }
 }
 
+/* images from the post, as small thumbnails; the card itself opens the post on X */
+.tt-img {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tt-img img {
+  display: block;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--card-line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
 .tt-veil {
   position: absolute;
   left: 0;
@@ -912,8 +938,9 @@ html:not(.seen) main > * {
 
 .tt-ft {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 4px 10px;
   margin-top: 12px;
   font-size: 12px;
   line-height: 15px;
