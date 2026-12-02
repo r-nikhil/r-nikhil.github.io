@@ -95,6 +95,8 @@
       root.dataset.theme=b.dataset.t;
       try{localStorage.theme=b.dataset.t}catch(e){}
       tick(b.dataset.t=="dark"?440:660);
+      /* the pressed button hides itself; keep keyboard focus on the one that replaces it */
+      if(d.activeElement==b)each(b.parentNode.querySelectorAll("button[data-t]"),function(o){if(o!=b)o.focus()});
     }
   });
 })();

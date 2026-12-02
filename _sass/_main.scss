@@ -638,8 +638,13 @@ main.grid {
 /* an embedded tweet starts as a short quote and Twitter's script swaps in a card 6-7 times taller with 10px margins;
    hold the card's smallest height and its margins up front so the text below stays put */
 .post .twitter-tweet {
-  min-height: 701px;
   margin: 10px 0;
+}
+
+@media screen {
+  .post .twitter-tweet {
+    min-height: 701px;
+  }
 }
 
 /* until the card arrives the reserved space reads as an empty card, not a 700px quote rule */
@@ -649,7 +654,7 @@ main.grid {
   border-radius: 12px;
 }
 
-@media (max-width: 37.5rem) {
+@media screen and (max-width: 37.5rem) {
   .post .twitter-tweet {
     min-height: 585px;
   }
