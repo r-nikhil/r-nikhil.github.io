@@ -759,29 +759,28 @@ html:not(.seen) main > * {
    Cards keep their natural height and the tops of each row line up. A card stops at 8 lines;
    opening it (Read more, or a thread) animates its height, which pushes the rows below down smoothly. */
 
+/* Rows are justified like a photo gallery: each card's width follows how much it says (--w, set per card from
+   its length, or by hand with "width" in the data file). A row takes cards in file order until about --per units
+   are used, then every card in it stretches so the row fills the width. Longer thoughts also show more lines. */
 .tt {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  column-gap: var(--gx);
-  row-gap: 48px;
-  align-items: start;
+  --per: 8.5;
   --card-line: color-mix(in srgb, var(--fg) 16%, var(--bg));
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 48px var(--gx);
 }
 
-/* fewer than six thoughts share the full width (never fewer than three columns, so one card stays card-sized) */
-.tt[data-n="1"],
-.tt[data-n="2"],
-.tt[data-n="3"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.tt-card {
+  flex: var(--w, 1) 1 calc(var(--w, 1) * (100% - 5 * var(--gx)) / var(--per));
+  max-width: calc(var(--w, 1) * 1.6 * (100% - 5 * var(--gx)) / var(--per));
 }
 
-.tt[data-n="4"] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.tt[data-n="5"] {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+/* the last row keeps its natural widths, left-aligned, instead of stretching a few cards across the page */
+.tt:after {
+  content: "";
+  flex: 1000 1 0;
 }
 
 .tt-card {
@@ -845,7 +844,7 @@ html:not(.seen) main > * {
 /* the text: 8 lines at most until opened */
 .tt-bd {
   position: relative;
-  max-height: calc(var(--tlh) * 8 + 6px);
+  max-height: calc(var(--tlh) * var(--lines, 8) + 6px);
   margin-top: 6px;
   overflow: hidden;
   color: color-mix(in srgb, var(--fg) 80%, var(--bg));
@@ -966,9 +965,8 @@ html:not(.seen) main > * {
 }
 
 @media (max-width: 68.75rem) {
-  .tt,
-  .tt[data-n="5"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .tt {
+    --per: 5.6;
   }
 }
 
@@ -1111,9 +1109,8 @@ html:not(.seen) main > * {
     margin-bottom: 4px;
   }
 
-  .tt,
-  .tt[data-n] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .tt {
+    --per: 3;
     row-gap: 28px;
   }
 

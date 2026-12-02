@@ -5,12 +5,15 @@
 #
 # Each entry:
 #   title:  the bold line at the top of the card
+#   width:  optional. The card's width weight; leave it out and the length of the text decides
+#           (1.2 = short, 1.4, 1.8, 2.2, 2.6 = very long). Set it to make one thought stand out.
 #   date:   the tweet's date, YYYY-MM-DD (shown as "2 Dec"; the year shows only for past years)
 #   posts:  one item per tweet. A single tweet has one item; a thread has one item per post, in order.
 #     url:  the tweet's link (the card and the X mark open the first one; each post opens its own)
 #     text: the tweet's text, copied once (the page never loads anything from X)
 #
-# Cards stop at 8 lines; anything longer gets "Read more". A thread shows its first post and
+# Each row fills the page width: cards share it by their width weight, so a row holds about 4 to 5 cards.
+# Cards stop at 8 lines (11 for the widest); anything longer gets "Read more". A thread shows its first post and
 # "Thread · N"; opening it shows the rest underneath.
 #
 
