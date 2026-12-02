@@ -10,8 +10,7 @@ Nowadays, models are really verbose and are probably overoptimizing for output t
 
 Recently, I saw [this tweet](https://x.com/jacob_posel/status/2127470258923712881) about Inkling-2-Mini LoRA on 619 real human tweets being able to beat Opus at sounding human. He posted Pangram screenshots which got me excited and I decided to set it up on my Mac.
 
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><p lang="en" dir="ltr">Can you train a model to tweet better?<br><br>Yes, we just did!</p>&mdash; Jacob Posel (@jacob_posel) <a href="https://x.com/jacob_posel/status/2127470258923712881">November 30, 2026</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<div class="tt tt-quote">{% include thought-card.html x=site.data.tweets.inkling tag="div" %}</div>
 
 Unfortunately, they didn't share weights but only a Tinker checkpoint. This was pretty annoying but I really had to see if this whole fine-tuning thing actually makes the model get the subtleties of sounding human, genuine and less like AI slop in general. So, I started by downloading the training data (619 rough notes -> tweet pairs, plus some held out for testing), his slop checker scripts and the base model weights.
 

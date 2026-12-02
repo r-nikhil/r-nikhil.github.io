@@ -1,8 +1,10 @@
+/* optional: if Inter is not ready within about 100 ms the page keeps the matched fallback below for that visit and the
+   next page uses Inter from the cache, so text never rewraps or moves when the font arrives (the roman file is preloaded) */
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 400 600;
-  font-display: swap;
+  font-display: optional;
   src: url(/assets/fonts/inter-roman.woff2) format("woff2");
 }
 
@@ -10,7 +12,7 @@
   font-family: "Inter";
   font-style: italic;
   font-weight: 400 600;
-  font-display: swap;
+  font-display: optional;
   src: url(/assets/fonts/inter-italic.woff2) format("woff2");
 }
 
@@ -635,29 +637,36 @@ main.grid {
   margin-bottom: 0;
 }
 
-/* an embedded tweet starts as a short quote and Twitter's script swaps in a card 6-7 times taller with 10px margins;
-   hold the card's smallest height and its margins up front so the text below stays put */
-.post .twitter-tweet {
-  margin: 10px 0;
+/* a tweet quoted in a post: the same card as on /thoughts, at the width of the text, with the whole tweet showing.
+   Its text, title and images are in the page, so nothing loads from X and nothing below it moves. */
+.post .tt-quote {
+  display: block;
+  margin: 0 0 var(--lh);
 }
 
-@media screen {
-  .post .twitter-tweet {
-    min-height: 701px;
-  }
+.post .tt-quote:after {
+  content: none;
 }
 
-/* until the card arrives the reserved space reads as an empty card, not a 700px quote rule */
-.post blockquote.twitter-tweet {
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+.post .tt-quote .tt-card {
+  max-width: none;
 }
 
-@media screen and (max-width: 37.5rem) {
-  .post .twitter-tweet {
-    min-height: 585px;
-  }
+.post .tt-quote .tt-bd {
+  max-height: none;
+}
+
+/* the post's own link, paragraph and image styles stay out of the card */
+.post .tt-card a {
+  text-decoration: none;
+}
+
+.post .tt-card p {
+  margin: 0;
+}
+
+:root:not([data-theme="dark"]) .post .tt-card img {
+  mix-blend-mode: normal;
 }
 
 .post hr {
