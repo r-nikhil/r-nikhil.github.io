@@ -336,29 +336,29 @@ button {
 
 .foot {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-  padding: 6rem .5rem 0;
-}
-
-.foot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1rem;
+  justify-content: center;
+  gap: .35rem;
+  padding: 5rem .5rem 0;
 }
 
 .foot a {
-  color: var(--strong);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 4px;
-  transition: text-decoration-color .15s;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 6px;
+  color: var(--faint);
+  transition: color .15s;
 }
 
 .foot a:hover {
-  text-decoration-color: var(--strong);
+  color: var(--strong);
+}
+
+.foot svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
 }
 
 /* ---- long-form: posts and pages ---- */
@@ -782,15 +782,22 @@ button {
   }
 
   /* these can wrap onto two rows, so the extra height stays in the layout and rows never overlap */
-  .foot a,
   .elsewhere a {
     padding: .6rem .2rem;
     margin: 0 -.2rem;
   }
 
-  .foot nav,
+  .foot a {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
   .elsewhere {
     gap: 0 1.25rem;
+  }
+
+  .foot {
+    gap: 0;
   }
 
   .elsewhere {
