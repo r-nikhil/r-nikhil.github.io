@@ -86,6 +86,29 @@
         - if you are risk averse(most people are) - you should demand a risk premium (coin flip with 220 for heads and 0 for tails). the larger the variance(or more concave the utility function where the extra money doesnt matter) - the higher the premium you should demand for it
         - if you are a risk seeking - you should take the coin flip and also you should come trade on app.agara.xyz
 
+- title: "Bots are the next users"
+  date: 2026-12-03
+  posts:
+    - url: https://x.com/rnikhilcom/status/2128220435720581496
+      text: |-
+        Rate limits were built to stop bots and prevent abuse but now bots/agents are becoming the users.
+
+        For the last twenty years exchanges treated excessive machine traffic like a nuisance. Once HFT took over, venues had to stop firms from spamming the order book, so CME started surcharging heavy messaging and MiFID II forced European exchanges to cap order-to-trade ratios. Fair enough. Back then "bots" meant a handful of prop shops, and everyone else was a human clicking buttons in a browser.
+
+        Prediction markets do not work like that anymore. More and more, the "retail trader" on the other side of your trade is an agent running on someone's laptop with a few hundred bucks in the account (no colo rack, no quant fund, just a script).
+
+        And the venues know it. Polymarket US just announced rebates of 70% of taker fees on API trades vs 0 to 30% in the app. Think about how weird that is. The exchange is literally making it cheaper to trade via bot than via its own UI.
+
+        Now if you are paying people to send bots, can you keep rate-limiting them like spammers? I do not think so.
+
+        So what does the alternative look like? A couple of crypto venues have already figured it out. On Hyperliquid every 1 USDC you trade buys you one more request. Binance only counts unfilled orders against your limit, and gives you the room back once something actually fills.
+
+        I think that is where this goes. Market makers get the biggest pipe (quoting is their job). Everyone else earns higher limits as they get fills. And a brand new agent gets enough room to place its first few orders without getting slapped with a 429 in the first five minutes.
+
+        Exchanges still running old anti-bot limits will do a great job of keeping bots out.
+
+        Small problem: those bots are their next million users.
+
 - title: Nobody is front-running Season 3
   date: 2026-11-25
   posts:
