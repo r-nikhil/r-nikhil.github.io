@@ -211,3 +211,13 @@ ai-assistant-uses:
   - {id: a-few-obvious-extras-not-from-the-thread, t: Extras}
   - {id: how-to-use-this-list, t: How to use}
   - {id: source-notes, t: Source notes}
+ai-engineer-startups:
+  - {id: where-they-are-now, t: Where they are now}
+  - {id: then-and-now, t: Then and now}
+  - {id: who-got-acquired, t: Acquired}
+  - {id: who-shut-down, t: Shut down}
+  - {id: what-kind-of-startups-got-acquired, t: By category}
+  - {id: where-the-speakers-went, t: Speakers}
+  - {id: how-we-did-this, t: How we did this}
+  - {id: raw-data, t: Raw data}
+  - {id: every-company, t: Every company}

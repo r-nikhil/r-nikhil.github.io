@@ -2,12 +2,14 @@
 layout: default
 ---
 
-<article class="sec article">
+{% if page.extra %}<style>{% include {{ page.extra }}/style.css %}</style>{% endif %}
+<article class="sec article{% if page.extra %} wide{% endif %}">
   <div class="label"><a class="back" href="/"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5.5 4.5 2.5 7.5l3 3M2.5 7.5h8a3 3 0 0 1 0 6H9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Index</a><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% assign toc = site.data.toc[page.slug] %}{% if toc %}<nav class="toc" aria-label="Sections">{% for i in toc %}<a href="#{{ i.id }}">{{ i.t }}</a>{% endfor %}</nav>{% endif %}</div>
   <div class="body">
     <h1 class="post-title">{{ page.title }}</h1>
     <div class="post">
     {{ content }}
     </div>
+    {% if page.extra %}{% include {{ page.extra }}/list.html %}{% endif %}
   </div>
 </article>
