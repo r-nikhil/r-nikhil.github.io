@@ -221,3 +221,14 @@ ai-engineer-startups:
   - {id: how-we-did-this, t: How we did this}
   - {id: raw-data, t: Raw data}
   - {id: every-company, t: Every company}
+tips-for-agentic-trading:
+  - {id: what-is-agentic-trading, t: What it is}
+  - {id: who-this-post-is-for, t: Who it's for}
+  - {id: basic-data-recorder-and-simulator-infra, t: Data and simulator}
+  - {id: the-ai-stuff-working-with-models, t: Working with models}
+  - {id: testing-backtests-simulators-paper-and-going-live, t: Testing}
+  - {id: the-math, t: The math}
+  - {id: infra-running-it-247, t: Running 24/7}
+  - {id: research-process-finding-an-edge-with-agents, t: Research}
+  - {id: prediction-market-specifics, t: Prediction markets}
+  - {id: cost-and-limits-of-running-agents, t: Agent costs}
