@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Tips for agentic trading
+title: "Agent traces as evals: tips for agentic trading"
 categories: [ai, markets]
 ---
 
