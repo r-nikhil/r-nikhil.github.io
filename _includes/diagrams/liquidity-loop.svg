@@ -1,0 +1,48 @@
+<figure class="diagram">
+<svg class="liquidity-loop" viewBox="0 0 470 352" width="100%" role="img" aria-labelledby="ll-title ll-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="ll-title">Second order effects of retail leaving the venue</title>
+  <desc id="ll-desc">A loop of four steps. 1, retail leaves: the fish leave the table or stop trading. 2, regs and MMs stop: no edge left after fees or rake, infra and salaries. 3, tables break and the order book dries up: wide spreads, high slippage and no tables. 4, bad first-time experience for incoming users: they find nobody to buy coins from or play against, so retail leaves again.</desc>
+  <style>
+    .liquidity-loop { font-family: var(--sans, Inter, "Helvetica Neue", Helvetica, Arial, sans-serif); }
+    .liquidity-loop .box { fill: var(--surface, #f1f1f3); stroke: var(--line, #e6e6e8); stroke-width: 1; }
+    .liquidity-loop .t { fill: var(--fg, #16161d); font-size: 12.5px; }
+    .liquidity-loop .n, .liquidity-loop .s { fill: var(--grey, #747479); font-size: 11px; }
+    .liquidity-loop .c { fill: var(--grey, #747479); font-size: 12px; }
+    .liquidity-loop .ar { fill: none; stroke: var(--grey, #747479); stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="ll-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="ar" d="M2 1 L9 5 L2 9"/>
+    </marker>
+  </defs>
+  <rect class="box" x="0.5" y="8.5" width="205" height="104" rx="6"/>
+  <text class="n" x="16" y="30">01</text>
+  <text class="t" x="16" y="52">Retail leaves</text>
+  <text class="s" x="16" y="78">the fish leave the table</text>
+  <text class="s" x="16" y="93">or stop trading</text>
+  <rect class="box" x="264.5" y="8.5" width="205" height="104" rx="6"/>
+  <text class="n" x="280" y="30">02</text>
+  <text class="t" x="280" y="52">Regs and MMs stop</text>
+  <text class="s" x="280" y="78">no edge left after fees/rake,</text>
+  <text class="s" x="280" y="93">infra and salaries</text>
+  <rect class="box" x="264.5" y="239.5" width="205" height="104" rx="6"/>
+  <text class="n" x="280" y="261">03</text>
+  <text class="t" x="280" y="283">Tables break and</text>
+  <text class="t" x="280" y="299">orderbook dries up</text>
+  <text class="s" x="280" y="320">wide spreads, high slippage</text>
+  <text class="s" x="280" y="335">and no tables</text>
+  <rect class="box" x="0.5" y="239.5" width="205" height="104" rx="6"/>
+  <text class="n" x="16" y="261">04</text>
+  <text class="t" x="16" y="283">Bad FTUE for</text>
+  <text class="t" x="16" y="299">incoming users</text>
+  <text class="s" x="16" y="320">find nobody to buy coins</text>
+  <text class="s" x="16" y="335">from or play against</text>
+  <path class="ar" d="M213 60 H257" marker-end="url(#ll-head)"/>
+  <path class="ar" d="M367 120 V232" marker-end="url(#ll-head)"/>
+  <path class="ar" d="M257 291 H213" marker-end="url(#ll-head)"/>
+  <path class="ar" d="M103 232 V120" marker-end="url(#ll-head)"/>
+  <text class="c" x="235" y="164" text-anchor="middle">Second order effects</text>
+  <text class="c" x="235" y="180" text-anchor="middle">of retail leaving</text>
+  <text class="c" x="235" y="196" text-anchor="middle">the venue</text>
+</svg>
+</figure>

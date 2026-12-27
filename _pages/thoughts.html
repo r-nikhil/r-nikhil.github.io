@@ -1,0 +1,8 @@
+---
+layout: default
+title: Thoughts
+description: Short things I posted on X.
+---
+<div class="tt">
+  {% for x in site.data.thoughts %}{% include thought-card.html x=x %}{% endfor %}
+</div>

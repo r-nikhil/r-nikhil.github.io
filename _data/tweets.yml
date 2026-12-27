@@ -1,0 +1,25 @@
+# Tweets quoted inside posts, drawn with the same card as /thoughts (_includes/thought-card.html).
+# Same fields as _data/thoughts.yml. The text and images are copied once, so a post never loads anything from X.
+# Use in a post:  <div class="tt tt-quote">{% include thought-card.html x=site.data.tweets.<key> tag="div" %}</div>
+
+inkling:
+  title: Jacob Posel
+  date: 2026-11-30
+  posts:
+    - url: https://x.com/jacob_posel/status/2127470258923712881
+      text: |-
+        Can you train a model to tweet better?
+
+        Yes, we just did!
+
+        We trained a 3.4B Inkling-2-Mini LoRA for $0 on Tinker. It was trained on 619 real human tweets from 64 accounts and graded by a 3-model local OSS AI detector (92.6% AUC) + logic gate.
+
+        It beats Opus 5.5 10/10 on sounding human (no "not X, it's Y" AI slop).
+
+        This tweet was written by the model
+
+        Model: huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5
+        Training data: huggingface.co/datasets/poseljacob/tweet-human-vs-ai-v5
+        Methodology: huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5/blob/main/METHODOLOGY.md
+      images:
+        - /assets/thoughts/2127470258923712881-1.webp

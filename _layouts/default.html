@@ -1,0 +1,18 @@
+---
+layout: compress
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  {% include head.html %}
+  <body>
+    {% include navigation.html %}
+    <main class="grid">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+    <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
+    {% include google-analytics.html %}
+    <script>{% include site.js %}</script>
+  </body>
+</html>

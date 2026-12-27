@@ -1,0 +1,19 @@
+{% comment %} One thought card, as on /thoughts. Pass x= one entry shaped like _data/thoughts.yml (title, date, width, posts).
+ Used by the Thoughts page and by posts that quote a tweet, so both look and behave the same. {% endcomment %}{% assign x = include.x %}{% assign this_year = site.time | date: "%Y" %}{% assign first = x.posts | first %}{% assign n = x.posts | size %}{% assign y = x.date | date: "%Y" %}
+{% comment %} width weight from the total length of the text, unless the data file sets "width" {% endcomment %}{% assign chars = 0 %}{% for p in x.posts %}{% assign chars = chars | plus: p.text.size %}{% endfor %}
+{% if x.width %}{% assign w = x.width %}{% elsif chars < 160 %}{% assign w = 1.2 %}{% elsif chars < 400 %}{% assign w = 1.4 %}{% elsif chars < 900 %}{% assign w = 1.8 %}{% elsif chars < 1800 %}{% assign w = 2.2 %}{% else %}{% assign w = 2.6 %}{% endif %}
+{% if w >= 2 %}{% assign lines = 11 %}{% else %}{% assign lines = 8 %}{% endif %}
+<article class="tt-card{% if n > 1 %} is-thread{% if first.images %} has-img{% endif %}{% endif %}" style="--w:{{ w }};--lines:{{ lines }}">
+  <a class="tt-x" href="{{ first.url | escape }}" target="_blank" rel="noopener" aria-label="{{ x.title | escape }} on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><svg class="tt-ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a>
+  {% assign tt_tag = include.tag | default: "h2" %}<{{ tt_tag }} class="tt-t"><a href="{{ first.url | escape }}" target="_blank" rel="noopener">{{ x.title | escape }}</a></{{ tt_tag }}>
+  <div class="tt-bd">
+    {% for p in x.posts %}<div class="tt-p">{% if forloop.first %}<a class="tt-cv" href="{{ p.url | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>{% else %}<a class="tt-cv" href="{{ p.url | escape }}" target="_blank" rel="noopener" aria-label="{{ x.title | escape }}, post {{ forloop.index }} of {{ n }} on X"></a>{% endif %}<p>{{ p.text | strip | escape | newline_to_br }}</p>{% if p.images and n > 1 %}<a class="tt-img" href="{{ p.url | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% for im in p.images %}<img src="{{ im | escape }}" alt="" width="96" height="72" loading="lazy" decoding="async">{% endfor %}</a>{% endif %}</div>
+    {% endfor %}<div class="tt-veil" aria-hidden="true"></div>
+  </div>
+  {% comment %} a single post's images sit under the text, outside the 8-line limit, so they always show; in a thread they stay with their post {% endcomment %}{% if first.images and n == 1 %}<a class="tt-img" href="{{ first.url | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% for im in first.images %}<img src="{{ im | escape }}" alt="" width="96" height="72" loading="lazy" decoding="async">{% endfor %}</a>{% endif %}
+  <div class="tt-ft">
+    {% if n > 1 %}<button type="button" class="tt-more" aria-expanded="false" data-n="{{ n }}"><span>Thread · {{ n }}</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+    {% else %}<button type="button" class="tt-more" aria-expanded="false" hidden><span>Read more</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>{% endif %}
+    <time datetime="{{ x.date | date: '%Y-%m-%d' }}">{% if y == this_year %}{{ x.date | date: "%-d %b" }}{% else %}{{ x.date | date: "%-d %b %Y" }}{% endif %}</time>
+  </div>
+</article>
