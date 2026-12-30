@@ -1,0 +1,24 @@
+<figure class="full fc" id="v-brier-score">
+<p class="fc-title">Being confident and wrong is expensive</p>
+<p class="fc-sub">How sure are you that it will rain tomorrow? Your penalty depends on what you said and on what happened. Lower is better.</p>
+<div class="fc-pic">
+<div class="plot" id="brier-score-plot" role="img" aria-label="Two curves of the Brier score against the forecast. If it rains, the penalty falls from 1 at a 0% forecast to 0 at 100%. If it stays dry, it rises from 0 to 1. At 75% the penalties are 0.0625 and 0.5625. A dashed line at 0.25 marks always saying 50%.">
+<i class="h" style="top:0"></i><i class="h" style="top:50%"></i><i class="h" style="top:100%;background:var(--hair)"></i><i class="h half" style="top:75%"></i>
+<span class="y n" style="top:0">1</span><span class="y n" style="top:50%">0.5</span><span class="y n" style="top:75%">0.25</span><span class="y n" style="top:100%">0</span>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="no" d="M0 100L2.5 99.94L5 99.75L7.5 99.44L10 99L12.5 98.44L15 97.75L17.5 96.94L20 96L22.5 94.94L25 93.75L27.5 92.44L30 91L32.5 89.44L35 87.75L37.5 85.94L40 84L42.5 81.94L45 79.75L47.5 77.44L50 75L52.5 72.44L55 69.75L57.5 66.94L60 64L62.5 60.94L65 57.75L67.5 54.44L70 51L72.5 47.44L75 43.75L77.5 39.94L80 36L82.5 31.94L85 27.75L87.5 23.44L90 19L92.5 14.44L95 9.75L97.5 4.94L100 0"/><path class="yes" d="M0 0L2.5 4.94L5 9.75L7.5 14.44L10 19L12.5 23.44L15 27.75L17.5 31.94L20 36L22.5 39.94L25 43.75L27.5 47.44L30 51L32.5 54.44L35 57.75L37.5 60.94L40 64L42.5 66.94L45 69.75L47.5 72.44L50 75L52.5 77.44L55 79.75L57.5 81.94L60 84L62.5 85.94L65 87.75L67.5 89.44L70 91L72.5 92.44L75 93.75L77.5 94.94L80 96L82.5 96.94L85 97.75L87.5 98.44L90 99L92.5 99.44L95 99.75L97.5 99.94L100 100"/></svg>
+<span class="t" style="left:9%;top:4%;z-index:1;margin-left:-5px"><b class="tag">If it rains</b></span><span class="t" style="right:9%;top:4%;z-index:1;margin-right:-5px"><b class="tag">If it stays dry</b></span>
+<span class="t q tag" id="brier-score-ref" style="left:50%;top:75%;transform:translate(-50%,-50%);color:var(--grey)">always saying 50%</span>
+<i class="v cur" id="brier-score-cur" style="left:75%"></i>
+<i class="dot" id="brier-score-dy" style="left:75%;top:93.75%"></i><i class="dot o" id="brier-score-dn" style="left:75%;top:43.75%"></i>
+<span class="x n" style="left:0;transform:none">0%</span><span class="x n" style="left:50%">50%</span><span class="x n" style="left:auto;right:0;transform:none">100%</span>
+</div>
+<div class="ctl need-js"><label for="brier-score-p"><span>Your chance of rain</span><b class="n" id="brier-score-pv">75%</b></label><input type="range" id="brier-score-p" min="0" max="100" step="1" value="75"></div>
+<div class="two out" id="brier-score-out">
+<div class="yes"><p class="k">If it rains</p><p class="big" id="brier-score-y">0.0625</p><p class="sum" id="brier-score-ys">(0.75 − 1)²</p></div>
+<div class="no"><p class="k">If it stays dry</p><p class="big" id="brier-score-n">0.5625</p><p class="sum" id="brier-score-ns">(0.75 − 0)²</p></div>
+</div>
+<p class="fc-sub" style="margin-top:12px;color:var(--fg)" id="brier-score-say" aria-live="polite">Right, you beat the 50% line. Wrong, you pay nine times as much as if you had been right.</p>
+<div class="btns need-js"><span class="q">Try</span><button type="button" data-p="50">50%</button><button type="button" data-p="75">75%</button><button type="button" data-p="99">99%</button></div>
+</div>
+<figcaption>The <a href="https://en.wikipedia.org/wiki/Brier_score">Brier score</a> on the 0 to 1 scale: the gap between your forecast and what happened (1 for yes, 0 for no), squared. Always saying 50% scores 0.25 whatever happens, so that is the number to beat.</figcaption>
+</figure>

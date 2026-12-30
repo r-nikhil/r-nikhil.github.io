@@ -1,0 +1,15 @@
+<figure class="full fc" id="v-what-each-step-adds">
+<p class="fc-title">Averaging helps, and so does correcting the result</p>
+<p class="fc-sub">Brier score of one AI system as steps are added. Lower is better, so further left is better.</p>
+<div class="fc-pic">
+<div class="rows">
+<div><p class="lb">One run<span>the model answers once</span></p><div class="plot"><i class="h"></i><i class="dot o" style="left:88%"></i><span class="val l" style="left:88%">0.1182</span></div></div>
+<div><p class="lb">Average of ten runs<span>−0.0042</span></p><div class="plot"><i class="h"></i><i class="stem grow" style="left:60%;width:28%;--i:300"></i><i class="dot " style="left:60%"></i><span class="val l" style="left:60%">0.1140</span></div></div>
+<p class="or">Then, starting from that average, one of these:</p>
+<div><p class="lb">Add a supervisor<span>a second look, −0.0015</span></p><div class="plot"><i class="h"></i><i class="stem grow" style="left:50%;width:10%;--i:300"></i><i class="dot " style="left:50%"></i><span class="val l" style="left:50%">0.1125</span></div></div>
+<div><p class="lb">Or calibrate<span>correct the bias, −0.0064</span></p><div class="plot"><i class="h"></i><i class="stem grow" style="left:17.33%;width:42.67%;--i:300"></i><i class="dot " style="left:17.33%"></i><span class="val l" style="left:17.33%">0.1076</span></div></div>
+<div class="ax"><p></p><div class="plot ax"><span class="x n" style="left:0%;transform:none">0.105</span><span class="x n" style="left:33.33%">0.110</span><span class="x n" style="left:66.67%">0.115</span><span class="x n" style="left:100%;transform:translateX(-100%)">0.120</span></div></div>
+</div>
+</div>
+<figcaption>Source: <a href="https://arxiv.org/abs/2511.07678">AIA Forecaster</a>. This is Bridgewater's own test of its own system. The axis starts at 0.105, not at zero, so the gaps look larger than they are. Supervisor and calibration are two separate branches, so don't add them together.</figcaption>
+</figure>

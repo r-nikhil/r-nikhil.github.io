@@ -1,0 +1,149 @@
+<a class="fc-jump" href="#contents">Contents</a>
+<script>
+/* all scripts for the fc101 figures. The site joins lines when it compresses the page, so use only this kind of comment. */
+(function(){
+var d=document,still=matchMedia("(prefers-reduced-motion: reduce)");
+function $(i){return d.getElementById(i)}
+function each(l,f){[].forEach.call(l,f)}
+function pct(v){return Math.round(v*100)+"%"}
+
+/* entrance: each figure plays once, when a third of its picture is on screen */
+if(!still.matches&&"IntersectionObserver" in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var f=e.target.closest(".fc");f.classList.add("in");if(f.fcPlay)f.fcPlay()})},{rootMargin:"0px 0px -22% 0px",threshold:0});
+each(d.querySelectorAll(".fc"),function(f){if(f.id==="v-schelling"||f.id==="v-model-vs-market"||f.querySelector(".a,.wipe,.grow")){f.classList.add("fc-js");io.observe(f.querySelector(".fc-pic"))}});
+addEventListener("beforeprint",function(){each(d.querySelectorAll(".fc-js"),function(f){f.classList.add("in")})});
+}
+
+/* index: closed on phones, and opened again by the Contents button */
+(function(){
+var c=$("contents"),j=d.querySelector(".fc-jump"),toc=d.querySelector(".toc");
+if(c&&c.tagName==="DETAILS"&&innerWidth<=600&&location.hash!=="#contents")c.open=false;
+if(!c&&j)j.remove();
+else if(j){
+j.addEventListener("click",function(){c.open=true});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){e=e[0];j.classList.toggle("off",e.isIntersecting||e.boundingClientRect.top>0)}).observe(c);
+}
+/* a long sidebar index scrolls itself so the current section stays visible */
+if(toc&&"MutationObserver" in window)new MutationObserver(function(){var a=toc.querySelector("a.on");if(!a)return;var t=a.offsetTop-toc.offsetTop;if(t<toc.scrollTop+20||t>toc.scrollTop+toc.clientHeight-40)toc.scrollTop=t-toc.clientHeight/2}).observe(toc,{subtree:true,attributes:true,attributeFilter:["class"]});
+})();
+
+/* 2 Schelling */
+(function(){
+var fig=$("v-schelling");if(!fig||!$("schelling-want"))return;
+function rng(a){return function(){a|=0;a=a+1831565813|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(l,r){for(var i=l.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),x=l[i];l[i]=l[j];l[j]=x}return l}
+function town(){var g=[],i;for(i=0;i<256;i++)g.push(i<115?1:i<230?2:0);return shuf(g,rng(7))}
+function like(g,at,kind,skip){var x=at%16,y=at>>4,s=0,n=0,dx,dy,c;for(dy=-1;dy<2;dy++)for(dx=-1;dx<2;dx++){if(!dx&&!dy||x+dx<0||x+dx>15||y+dy<0||y+dy>15)continue;c=(y+dy)*16+x+dx;if(c===skip||!g[c])continue;n++;if(g[c]===kind)s++}return n?s/n:1}
+function share(g){var s=0,i;for(i=0;i<256;i++)if(g[i])s+=like(g,i,g[i],-1);return s/230}
+function round(g,want,r){var l=[],m=[],i;for(i=0;i<256;i++)if(g[i]&&like(g,i,g[i],-1)<want)l.push(i);shuf(l,r).forEach(function(a){if(like(g,a,g[a],-1)>=want)return;var b=-1,bd=999,c,d;for(c=0;c<256;c++){if(g[c])continue;d=Math.pow(c%16-a%16,2)+Math.pow((c>>4)-(a>>4),2);if(d<bd&&like(g,c,g[a],a)>=want){bd=d;b=c}}if(b<0)return;g[b]=g[a];g[a]=0;m.push([a,b])});return m}
+var box=$("schelling-b"),inp=$("schelling-want"),start=town(),s0=share(start),ns="http://www.w3.org/2000/svg",els=[],at=[],timer,NS=230;
+fig.classList.add("on");
+each(box.querySelectorAll("path"),function(p){p.remove()});
+start.forEach(function(k,i){if(!k){els.push(null);return}var e=d.createElementNS(ns,k===1?"circle":"rect");if(k===1)e.setAttribute("r",.38);else{e.setAttribute("x",-.3);e.setAttribute("y",-.3);e.setAttribute("width",.6);e.setAttribute("height",.6);e.setAttribute("rx",.04)}e.setAttribute("class","m"+k);box.appendChild(e);els.push(e)});
+function put(e,i){e.style.transform="translate("+(i%16+.5)+"px,"+((i>>4)+.5)+"px)"}
+function show(g){$("schelling-bg").style.width=100*share(g)+"%";$("schelling-w2").textContent=pct(share(g))}
+function reset(){at=els.slice();at.forEach(function(e,i){if(e)put(e,i)})}
+function solve(want){var g=start.slice(),r=rng(99),all=[],m,k=0,un=0,i;do{m=round(g,want,r);all=all.concat(m);k++}while(m.length&&k<25);for(i=0;i<256;i++)if(g[i]&&like(g,i,g[i],-1)<want)un++;return{g:g,moves:all,un:un}}
+function words(want,o){
+var w=pct(want),e=pct(share(o.g));
+if(!o.moves.length)return "Nobody minds who lives next door, so nobody moves. The town stays mixed at "+e+".";
+if(o.un>25)return "Now people are so fussy that "+Math.round(100*o.un/NS)+"% of them can't find a home they like. The town never sorts itself out.";
+if(share(o.g)-s0<.08)return "A few people move, and the town stays mostly mixed: "+e+", against "+pct(s0)+" at the start.";
+return "Nobody asked for more than "+w+". They got "+e+" on average, up from "+pct(s0)+" at the start."+(o.un?" But "+o.un+" of "+NS+" people still can't find a home they like.":"");
+}
+function run(jump){
+var want=inp.value/100,o=solve(want),g=start.slice(),n=o.moves.length,step,i=0;
+clearTimeout(timer);reset();show(g);
+$("schelling-wantv").textContent=$("schelling-w1").textContent=pct(want);$("schelling-bw").style.width=100*want+"%";inp.setAttribute("aria-valuetext",pct(want));
+function one(m){var e=at[m[0]];at[m[1]]=e;at[m[0]]=null;put(e,m[1]);g[m[1]]=g[m[0]];g[m[0]]=0}
+function end(){box.setAttribute("aria-label","After: "+words(want,o));$("schelling-say").textContent=words(want,o)}
+if(jump||still.matches||!n){o.moves.forEach(one);show(g);end();return}
+step=Math.max(1,Math.ceil(n/20));
+timer=setTimeout(function tickOn(){for(var k=0;k<step&&i<n;k++)one(o.moves[i++]);show(g);if(i<n)timer=setTimeout(tickOn,45);else end()},260);
+}
+inp.addEventListener("input",function(){run(false)});
+$("schelling-run").addEventListener("click",function(){run(false)});
+fig.fcPlay=function(){run(false)};
+run(true);
+})();
+
+/* 5 Brier score */
+(function(){
+var fig=$("v-brier-score"),plot=$("brier-score-plot"),inp=$("brier-score-p");if(!fig||!inp)return;
+fig.classList.add("on");
+function num(v){return String(+v.toFixed(4))}
+function draw(){
+var v=+inp.value,p=v/100,y=(p-1)*(p-1),n=p*p,s;
+$("brier-score-pv").textContent=v+"%";inp.setAttribute("aria-valuetext",v+"%, penalty "+num(y)+" if it rains, "+num(n)+" if it stays dry");
+$("brier-score-cur").style.left=$("brier-score-dy").style.left=$("brier-score-dn").style.left=v+"%";
+$("brier-score-dy").style.top=100-100*y+"%";$("brier-score-dn").style.top=100-100*n+"%";
+$("brier-score-ref").style.opacity=v>28&&v<72?0:1;
+$("brier-score-y").textContent=num(y);$("brier-score-n").textContent=num(n);
+$("brier-score-ys").textContent="("+num(p)+" \u2212 1)\u00b2";$("brier-score-ns").textContent="("+num(p)+" \u2212 0)\u00b2";
+var hi=Math.max(y,n),lo=Math.min(y,n);
+if(v===50)s="At 50% you pay the same either way. It is safe, and it tells nobody anything.";
+else if(lo===0)s="At "+v+"% you score a perfect 0 or the worst possible 1. There is no room to be wrong.";
+else if(v>40&&v<60)s="Close to 50%, you risk little and you gain little.";
+else{var r=hi/lo;s="Right, you beat the 50% line. Wrong, you pay "+(r>=100?Math.round(r).toLocaleString("en-US"):r>=10?Math.round(r):+r.toFixed(1)===9?"nine":+r.toFixed(1))+" times as much as if you had been right."}
+$("brier-score-say").textContent=s;
+}
+var turn=0;
+inp.addEventListener("input",function(){turn++;draw()});
+each(fig.querySelectorAll("[data-p]"),function(b){b.addEventListener("click",function(){
+var from=+inp.value,to=+b.dataset.p,t0,me=++turn;
+if(still.matches){inp.value=to;draw();return}
+requestAnimationFrame(function f(t){if(me!==turn)return;t0=t0||t;var k=Math.min(1,(t-t0)/350);k=1-Math.pow(1-k,3);inp.value=Math.round(from+(to-from)*k);draw();if(k<1)requestAnimationFrame(f)});
+})});
+/* the chart itself can be dragged too */
+var held=0;
+function set(e){var r=plot.getBoundingClientRect();turn++;inp.value=Math.round(100*(e.clientX-r.left)/r.width);draw()}
+plot.addEventListener("pointerdown",function(e){if(e.button)return;held=1;set(e);if(e.pointerType==="mouse"){e.preventDefault();try{plot.setPointerCapture(e.pointerId)}catch(x){}}});
+plot.addEventListener("pointermove",function(e){if(held)set(e)});
+each(["pointerup","pointercancel"],function(t){addEventListener(t,function(){held=0})});
+draw();
+})();
+
+/* 8 walk-through */
+(function(){
+var fig=$("v-forecast-walkthrough"),ol=$("forecast-walkthrough-ol");if(!fig||!ol)return;
+var li=ol.children,rows=fig.querySelectorAll("[data-from]"),pips=fig.querySelectorAll(".pips i"),back=$("forecast-walkthrough-prev"),next=$("forecast-walkthrough-next"),fin=$("forecast-walkthrough-fin"),runs=fig.querySelectorAll(".run"),now=0,avg=60;
+fig.classList.add("on");
+function go(n,say){
+now=n;
+each(li,function(l,i){l.classList.toggle("cur",i===n)});
+each(pips,function(p,i){p.classList.toggle("cur",i===n)});
+each(rows,function(r){r.classList.toggle("off",n+1<+r.dataset.from)});
+/* before the runs exist they wait at the base rate; the final answer starts from the average */
+each(runs,function(r){r.style.left=(n<3?33.33:+r.dataset.l)+"%"});
+fin.style.left=(n<5?avg:50)+"%";
+back.disabled=n===0;next.textContent=n===li.length-1?"Start over":"Next";
+if(say)$("forecast-walkthrough-live").textContent="Step "+(n+1)+" of "+li.length+". "+li[n].innerText.replace(/^\d\s*/,"");
+}
+next.addEventListener("click",function(){go(now===li.length-1?0:now+1,1)});
+back.addEventListener("click",function(){if(now)go(now-1,1);if(!now)next.focus()});
+go(0);
+})();
+
+/* 13 model against market */
+(function(){
+var fig=$("v-model-vs-market"),inp=$("model-vs-market-v");if(!fig||!inp)return;
+var big=["84%","72%","62%","Unclear"],vol=["At open","$1,000 traded","$10,000 traded","$100,000 traded"],
+say=["A new market. Few people have traded, so the price knows little. The model was closer most of the time.","With $1,000 traded the price starts to catch up. The model still wins nearly three times in four.","With $10,000 traded the lead has shrunk. The best blend starts to listen to the price.","With $100,000 traded there is no clear winner. But mixing the two beat either one alone."];
+fig.classList.add("on");
+function draw(){
+var v=+inp.value;
+$("model-vs-market-big").textContent=big[v];$("model-vs-market-say").textContent=say[v];
+inp.setAttribute("aria-valuetext",vol[v]);
+each(fig.querySelectorAll("[data-c]"),function(e){e.classList.toggle("dim",+e.dataset.c>v);e.classList.toggle("cur",+e.dataset.c===v)});
+$("model-vs-market-ln").style.clipPath="inset(-12px "+(100-Math.min(62.5,12.5+25*v))+"% -12px -12px)";
+}
+var auto;
+inp.addEventListener("input",function(){clearInterval(auto);draw()});
+each(fig.querySelectorAll("[data-c]"),function(e){e.addEventListener("click",function(){clearInterval(auto);inp.value=e.dataset.c;draw()})});
+/* on arrival the money comes in once, one stop at a time */
+if(fig.classList.contains("fc-js"))inp.value=0;
+fig.fcPlay=function(){auto=setInterval(function(){inp.value=+inp.value+1;draw();if(+inp.value>2)clearInterval(auto)},420)};
+draw();
+})();
+})();
+</script>

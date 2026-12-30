@@ -1,0 +1,19 @@
+<figure class="full fc" id="v-model-vs-market">
+<p class="fc-title">The model wins early. The lead fades as money arrives.</p>
+<p class="fc-sub">How often the model was closer to the truth than the market price, by how much had been traded</p>
+<div class="fc-pic">
+<div class="read need-js" aria-live="polite"><span class="big" id="model-vs-market-big">84%</span><p id="model-vs-market-say"></p></div>
+<div class="plot" id="model-vs-market-plot" role="img" aria-label="The model was closer than the price in 84% of markets at open, 72% at $1,000 traded and 62% at $10,000. At $100,000 there was no significant difference and no figure was published, only that the rate stays above 50%, so the chart shows an open area that starts at 50% and fades out upwards. A dashed line marks 50%, no better than the price.">
+<i class="h fifty" style="top:81.82%"></i><span class="t" style="left:0;top:81.82%;margin-top:6px;color:var(--grey)">50%: no better than the price</span>
+<svg id="model-vs-market-ln" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ln" d="M12.5 20L37.5 41.82L62.5 60"/></svg>
+<span class="col" data-c="0" style="left:0%"><i class="at dot" style="left:50%;top:20%"></i><span class="at val n" style="left:50%;top:20%">84%</span></span><span class="col" data-c="1" style="left:25%"><i class="at dot" style="left:50%;top:41.82%"></i><span class="at val n" style="left:50%;top:41.82%">72%</span></span><span class="col" data-c="2" style="left:50%"><i class="at dot" style="left:50%;top:60%"></i><span class="at val n" style="left:50%;top:60%">62%</span></span>
+<span class="col" data-c="3" style="left:75%"><i class="at band" style="left:50%;top:49.09%;height:32.73%;width:68%"></i><span class="at t" style="left:50%;top:49.09%;transform:translate(-50%,calc(-100% + 4px));text-align:center;line-height:15px">above 50%,<br>no significant<br>difference</span></span>
+</div>
+<div class="cols vol"><p class="c" data-c="0">At open</p><p class="c" data-c="1">$1k</p><p class="c" data-c="2">$10k</p><p class="c" data-c="3">$100k</p></div>
+<div class="ctl need-js"><input type="range" id="model-vs-market-v" min="0" max="3" step="1" value="3" aria-label="Money traded in the market" aria-valuetext="$100,000 traded"></div>
+<p class="q" style="text-align:center;margin-top:4px">Money traded in the market</p>
+<p class="mixt"><b>The best blend of the two.</b> <span class="q">Green is the weight on the model, grey the weight on the price.</span></p>
+<div class="cols"><div class="c" data-c="0"><div class="mix"><i style="width:100%"></i></div><p>100%<br><span class="q">model</span></p></div><div class="c" data-c="1"><div class="mix"><i style="width:100%"></i></div><p>100%<br><span class="q">model</span></p></div><div class="c" data-c="2"><div class="mix"><i style="width:96%"></i></div><p>96%<br><span class="q">model</span></p></div><div class="c" data-c="3"><div class="mix"><i style="width:50%"></i></div><p>about half<br><span class="q">model</span></p></div></div>
+</div>
+<figcaption>Source: <a href="https://blog.mantic.com/p/backtesting-against-polymarket">Mantic</a>. This is Mantic's own backtest of its own model against Polymarket, and the model can see the price. No figure was published for $100k: the post says only that the win rate stays above 50% and that the difference is not significant. The fading area has no top value.</figcaption>
+</figure>
