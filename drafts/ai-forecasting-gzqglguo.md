@@ -108,7 +108,7 @@ They do meet in three places:
 
 1. **A simulation can become a forecast.** Fix its output, put a date on it, and say what would prove it wrong.
 2. **What-if questions need a bit of both.** "If X, will Y happen?" is what decision-makers care about, and it is hard to score because X may never happen. The Covid [Scenario Modeling Hub](https://www.nature.com/articles/s41467-023-42680-x) is a good precedent. It published what-if projections and later scored them, checking separately whether the "if" came true and whether the "then" was right.
-3. **You can forecast inside a simulated world.** A game world can be re-run from the same point about [a thousand times](https://arxiv.org/abs/2611.35160), so you can estimate the true probability of an event. Reality never gives you that.
+3. **You can forecast inside a simulated world.** A game world can be re-run from the same point about [a thousand times](https://arxiv.org/abs/2611.35160), so you can estimate the true probability of an event inside that world. Reality never gives you that.
 
 ### Foundations: how good are people?
 
@@ -209,7 +209,7 @@ On 30 December 2026 the [leaderboard](https://www.forecastbench.org/leaderboards
 
 The top two are too close to separate, given the uncertainty in both scores. In July, FRI said models had [likely reached parity](https://forecastingresearch.substack.com/p/ai-models-have-likely-reached-parity) with superforecasters, and that the evidence fits parity better than outperformance.
 
-There is a catch. The superforecasters answered once, in July 2024. Their forecasts never changed, but in the [published data](https://github.com/forecastingresearch/forecastbench-datasets) their score slid from 70.6 in March to 67.3 now as the difficulty adjustments moved, while the best AI stayed between about 68 and 70. So by my reading, part of the crossover is the human bar being re-measured. FRI has published a new human question set dated October 2026. Its results aren't out yet, and that is the number I am waiting for.
+There is a catch. The superforecasters answered once, in July 2024. Their forecasts never changed, but in the [published data](https://github.com/forecastingresearch/forecastbench-datasets) their score slid from 70.6 in March to 67.3 now as the difficulty adjustments moved, while the best AI stayed between about 68 and 70. So by my reading, part of the crossover is the human bar being re-measured. FRI has published a new question set for humans, with an October 2026 deadline. Its results aren't out yet, and that is the number I am waiting for.
 
 **Metaculus: professionals against bots.** Metaculus puts professional forecasters and the best bots, ten a side in recent seasons, [on the same questions](https://www.metaculus.com/notebooks/46787/futureeval-summer-2026-results/). In the second quarter of 2025 the bots were 20 points per question behind. In spring 2026 they were 1.25 behind, and in summer 2026 they were 0.26 behind. Neither 2026 gap is statistically significant, so call it a tie. As individuals, though, professionals still took the top four places in the summer. They are allowed to use AI themselves, so "human against machine" is getting blurry.
 
@@ -262,7 +262,7 @@ Still, the shape of the result makes sense to me. The model is best exactly wher
 - **Big labs.** Google DeepMind has 25 entries on ForecastBench under codenames, with no description of what is behind them. xAI submits its own Grok entries. I found none from OpenAI or Anthropic, though FRI runs their models.
 - **The referees.** [Metaculus](https://www.metaculus.com/futureeval/) runs the main live tournaments and [FRI](https://forecastingresearch.org/) the main benchmark. [Good Judgment](https://goodjudgment.com/services/), the company that came out of Tetlock's project, sells human superforecasts and is a regular critic of the parity claims.
 
-As for customers, the results are public and the customers mostly are not. I found no named customer who acted on an AI judgmental forecast and published what happened. Finance has the most to show. Mantic says its [Q3 2026 earnings forecasts](https://blog.mantic.com/p/putting-mantics-earnings-forecasts) for over 400 companies had 20% lower error on earnings per share than the analyst consensus, though its odds of a company *beating* consensus were not significantly better than the historical rate. Balyasny reported a model that [judged merger completion better than market prices did](https://arxiv.org/abs/2607.09921), again in its own backtest.
+As for customers, the benchmark results are public, but what customers got out of it mostly isn't. I found no named customer who acted on an AI judgmental forecast and published what happened. Finance has the most to show. Mantic says its [Q3 2026 earnings forecasts](https://blog.mantic.com/p/putting-mantics-earnings-forecasts) for over 400 companies had 20% lower error on earnings per share than the analyst consensus, and its odds of a company *beating* consensus were significantly better than the historical rate for revenue, but not for earnings per share. Balyasny reported a model that judged [whether a merger would turn out well or badly for shareholders](https://arxiv.org/abs/2607.09921) better than market prices did, in its own backtest of 404 deals.
 
 #### What is working
 
@@ -277,8 +277,8 @@ As for customers, the results are public and the customers mostly are not. I fou
 - **Trusting backtests.** One audit used Google's date filter to hide the future from the model, and the answer [still leaked on 41% of questions](https://arxiv.org/abs/2602.00758).
 - **Updating.** Models usually [move less on new information](https://arxiv.org/abs/2509.23936) than the Metaculus crowd does. Updating is the very thing superforecasters are good at.
 - **Knowing how sure to be.** Some systems hedge towards 50%. In [another test](https://arxiv.org/abs/2512.16030), all five models were overconfident. It depends on the model.
-- **Being fooled.** Planting [one fake article](https://arxiv.org/abs/2611.15102) flipped 74 to 82% of opposing forecasts.
-- **Shared mistakes.** In the midterm test, the models leaned the same way in the competitive races. Ten copies tuned in the same way were worth about [1.4 independent ones](https://arxiv.org/abs/2606.26583).
+- **Being fooled.** In a controlled test, [one fake article](https://arxiv.org/abs/2611.15102) flipped 74 to 82% of opposing forecasts when the model read it.
+- **Shared mistakes.** In the midterm test, the models leaned the same way in the competitive races. In a simulated market where ten small models answered trivia, shared errors made them worth about [1.4 independent ones](https://arxiv.org/abs/2606.26583).
 
 #### The frontier
 
