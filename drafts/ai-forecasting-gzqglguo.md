@@ -41,12 +41,12 @@ image:
 
 <p style="border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:.6em .9em"><strong>Draft for review. Please don't share.</strong></p>
 
-Updated 31 December 2026. About 29 minutes to read.
+Updated 31 December 2026. About 30 minutes to read.
 {: .fc-meta}
 
 <p class="fc-key"><strong>Part 1. The introduction</strong> (you are here): what each one is, why it matters, and when to use which<br>
 <a href="/drafts/how-ai-forecasting-works-bwddehdh/">Part 2. How AI forecasting works</a>: scoring, building, testing, and who is ahead<br>
-<a href="/drafts/how-ai-simulation-works-cfgyecha/">Part 3. How AI simulation works</a>: building the people, checking them, and who sells it</p>
+<a href="/drafts/how-ai-simulation-works-cfgyecha/">Part 3. How AI simulation works</a>: building the people, checking them, and the research behind it</p>
 
 {% include fc101/cover.html %}
 
@@ -65,9 +65,9 @@ I am Nikhil, one of the co-founders of [Agara](https://app.agara.xyz), and I wro
 - **AI forecasting** means a model researches a question and gives you a probability. **Agent simulation** means many AI agents play people, and you read off what the crowd does.
 - A forecast is a claim that the future will mark. A simulation is a method, and somebody has to go and check it.
 - Forecasting matters because every decision has a forecast hidden in it. Simulation matters because it lets you try options you can't try for real.
-- They run on the same language models. They part over what they ask, and meet again at "what if" questions.
+- They run on the same language models. They part over what they ask. They now share a way of keeping score, and both struggle with "what if" questions.
 - On questions that settle within weeks or months and have clear answers, tests can't clearly tell the best AI forecasters from the best people. Nobody has convincingly shown an AI beating busy prediction markets.
-- Simulated people are decent at which way an effect goes. They are poor at how big it is, at how much people differ, and at copying one person.
+- Simulations are decent at telling which way a big effect goes. They are weak at picking the best of several similar messages, and poor at how big the effect is, at how much people differ, and at copying one person.
 - Forecast events, simulate reactions, and run a real test whenever you can afford one.
 
 <details open id="contents"><summary>Contents</summary>
@@ -274,9 +274,9 @@ Most decisions are a choice between options, and you only ever see how one of th
 
 Imperial College's Covid model was used like that. It compared [closing schools, isolating at home and keeping everyone apart](https://www.imperial.ac.uk/media/imperial-college/medicine/sph/ide/gida-fellowships/Imperial-College-COVID19-NPI-modelling-16-03-2020.pdf), alone and in combination, at a point when no country could simply try them all and see.
 
-### You see why, as well as what
+### You get reasons, as well as a number
 
-A forecast hands you 30%. A simulated crowd hands you a hundred reactions, and some of them are objections you hadn't thought of. One customer says the new price is fine but the letter about it is rude. That is worth knowing even if the crowd's percentages are wrong.
+A forecast hands you 30%. A simulated crowd hands you a hundred reactions, and some of them are objections you hadn't thought of. One customer says the new price is fine but the letter about it is rude. That is worth knowing even if the crowd's percentages are wrong. (They are reasons to check, not proof of what real people think.)
 
 Joshua Epstein, who built many of the classic models, gives a [list of reasons to build one](https://www.jasss.org/11/4/12.html) that have nothing to do with prediction. Explaining how something works is the first. Finding out which facts you still need to collect is another.
 
@@ -299,7 +299,7 @@ And I found no public case where somebody simulated a new policy's effect on peo
 
 ## 6. Where do the two meet, and where do they part? {#converge-diverge}
 
-They start from the same machine, part ways over what they ask of it, and are starting to meet again over "what if" questions. Follow the two lanes from top to bottom.
+They start from the same machine, part ways over what they ask of it, and are starting to meet again: firmly on how they are scored, and only loosely on method. Follow the two lanes from top to bottom.
 
 {% include fc101/converge-diverge.html %}
 
@@ -312,8 +312,8 @@ Both now run on language models. The model that forecasts an election in the mor
 - **What they ask.** One asks what will happen. The other asks what people would do.
 - **What you get.** One number, or a crowd of reactions.
 - **Who marks it.** A forecast is marked by the event. A simulation is marked only if somebody sets up a comparison.
-- **What they do well.** Forecasting is strong on questions that settle within weeks or months and have clear answers. Simulation is strong on which way an effect goes.
-- **Where they fail.** Forecasting struggles with "what if we did X?", because it never sees the other branch. Simulation struggles with *how much*, and makes everybody too alike.
+- **What they do well.** Forecasting is strong on questions that settle within weeks or months and have clear answers. Simulation is best at telling which way people will move, when the effect is big.
+- **Where they fail.** Forecasting struggles with "what if we did X?", because it never sees the other branch. Simulation struggles with *how much*, and makes people in a group too alike.
 
 Look at the last two points together. Each is weak roughly where the other has something to offer. That is why people keep trying to join them.
 
@@ -323,20 +323,22 @@ Look at the last two points together. Each is weak roughly where the other has s
 
 **Practice worlds.** Real history happens once, so you never learn whether 30% was right. A simulated world can be run again from the same moment a thousand times. Count how often the event happens and you have a very good estimate of the true odds, inside that world. The Forecasting Research Institute (FRI) uses [game worlds like that](https://arxiv.org/abs/2611.35160) to grade AI forecasters. Whether practice there helps in the real world hasn't been tested.
 
-**Answers locked in beforehand.** The best simulation studies now borrow the forecaster's rule: write the answer down, with a date, before anyone knows. In 2026, researchers filed the answers of 1,271 simulated residents of [Baltimore](https://arxiv.org/abs/2611.31532) before the real survey was held. They got the order of the answers roughly right, and some of the levels badly wrong.
+**Answers locked in beforehand.** The best simulation studies now borrow the forecaster's rule: write the answer down, with a date, before anyone knows. In 2026, researchers filed the answers of 1,271 simulated residents of [Baltimore](https://arxiv.org/abs/2611.31532) before the real survey was held. They got the order of the answers roughly right, and some of the levels badly wrong. This is the firmest meeting point: both sides now get marked in the same way.
 
 ### Does joining them work yet?
 
 Mostly not. You might expect that simulating the people first would give the forecaster a head start. In [a test on economic forecasts](https://arxiv.org/abs/2511.02458), giving the model 2,368 different characters to play made no measurable difference. In [a study of policy decisions](https://arxiv.org/abs/2609.03553), one prompt that covered all the actors beat a separate agent for each.
 
+The brightest spot is a company testing itself. Alibaba built simulated merchants from its own records and says it wrote down [four sales forecasts](https://arxiv.org/abs/2611.36894) before a randomised test. All four landed inside the test's error bars. The pattern so far is that invented people add nothing, and people built from real records sometimes do. [Part 3 goes through the evidence](/drafts/how-ai-simulation-works-cfgyecha/#simulate-then-forecast).
+
 Forecasting has the scoreboard and struggles with the "if". Simulation is built for the "if" and has a young scoreboard. I expect them to grow towards each other.
 
-**Key idea.** Same engine, different question. They meet at "what if", and nobody has joined them well yet.
+**Key idea.** Same engine, different question. They share a scoreboard already, and don't yet share a method.
 {: .fc-key}
 
 ## 7. How good is each one today? {#how-good-today}
 
-AI forecasting is good at short-range questions with clear answers, where tests can't clearly tell the best systems from the best people. Simulation is decent at the direction of an effect and poor at almost everything finer than that. ("Short-range" means the answer arrives within weeks or months.)
+AI forecasting is good at short-range questions with clear answers, where tests can't clearly tell the best systems from the best people. Simulation is decent at telling which way a big effect goes, and poor at almost everything finer than that. ("Short-range" means the answer arrives within weeks or months.)
 
 ### How do you score them?
 
@@ -360,14 +362,15 @@ For the second row, seven AI models forecast [506 races in the 2026 US midterms]
 
 | Question | Answer today |
 |---|---|
-| Which way will an effect go? | Often right |
-| How big will it be? | Often overestimated: about twice in one large test, about five times in a smaller one |
-| How much do people differ? | Too little. Simulated people are too alike |
+| Does this push people up or down? | Often right when the effect is big |
+| Which of several messages works best? | Weak in the best test so far. Weak too for which *country* is higher |
+| How big will the effect be? | Overestimated when models act people out, about five times in one study. Asking a new model directly gets closer |
+| How much do people differ? | Wrong both ways: too alike inside a group, often too different between groups |
 | What will this one person do? | Weak |
 
 A 2026 paper in [*Nature*](https://www.nature.com/articles/s41586-026-10742-x) asked a model to predict 469 effects from 70 US experiments. Its predictions lined up well with the real ones, a correlation of 0.85, where 1 is perfect. But the pooled guesses of ordinary people did just as well, at 0.84, and the model's effects were about twice too large.
 
-Pew Research Center built copies of its own survey members and [missed by 12 points on average](https://www.pewresearch.org/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/). In the 2026 midterms, [simulated polls](https://www.verasight.io/reports/synthetic-polls-vs-real-surveys-2026-midterms) for 14 Senate races missed the winning margin by 8.3 points, against 6.4 for real polls from the same dates. (Both are averages that give big misses extra weight, against the count on 5 November. The company that ran the test sells surveys of real people.) More in Part 3, on [how good simulations are](/drafts/how-ai-simulation-works-cfgyecha/#how-good-is-simulation).
+Pew Research Center built copies of its own survey members and [missed by 12 points per answer option, on average](https://www.pewresearch.org/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/). In the 2026 midterms, [simulated polls](https://www.verasight.io/reports/synthetic-polls-vs-real-surveys-2026-midterms) for 14 Senate races typically missed the winning margin by 8.3 points, against 6.4 for real polls from the same dates. (Big misses count extra in both numbers, and the count is from 5 November. The company that ran the test sells surveys of real people.) More in Part 3, on [how good simulations are](/drafts/how-ai-simulation-works-cfgyecha/#how-good-is-simulation).
 
 ### How to read a big claim
 
@@ -377,7 +380,7 @@ Pew Research Center built copies of its own survey members and [missed by 12 poi
 2. **Who kept the score?** A company testing itself is making a claim.
 3. **Compared with what?** The market price, a poll, or a dull guess?
 
-**Key idea.** Trust an AI forecast on short-range, clear questions. Trust a simulation on "which one?" and not on "by how much?"
+**Key idea.** Trust an AI forecast on short-range, clear questions. Trust a simulation, a little, on "which way will people move?" and not on "which message is best?" or "by how much?"
 {: .fc-key}
 
 <p class="fc-part">Using them</p>
@@ -394,9 +397,9 @@ The last column says how strong the public evidence is. Watch for the gap betwee
 | Public health | Forecast | Virginia's health department used [forecasts by people](https://www.metaculus.com/notebooks/11162/the-keep-virginia-safe-tournament-202122-project-summary/) to plan Covid staffing | Fair, though the forecasting platform wrote the report. Human forecasts |
 | Company planning | Forecast | Google and Ford ran [markets for their staff](https://business.columbia.edu/sites/default/files-efs/pubfiles/25925/CowgillCorporatePredictionMarkets.pdf) | Good on accuracy: an academic study, though the authors had worked for the two companies. It didn't measure money made. Human forecasts |
 | Security analysis | Forecast | A think tank [used an AI tool](https://www.cultivatelabs.com/posts/iiss-uses-hinsley-to-assess-future-threats-from-russia-and-iran) in two papers | The seller's word |
-| Consumer research | Simulate | CVS Health works with [Simile](https://www.simile.ai/blog/series-b), and has invested in it | The company's [own tests](https://www.cvshealth.com/content/dam/enterprise/cvs-enterprise/pdfs/2026/CVS_WhitepaperCVSxSimile.pdf) |
-| Brands | Simulate | Aaru says it put [92% of 340 brand pairs](https://aaru.com/stories/population-simulation-at-the-replication-floor-summary) in the right order of how often people really bought, from card records | Its own test, on past data |
-| Polling | Simulate | Gallup is [researching simulated answers](https://news.gallup.com/opinion/methodology/709373/gallup-begins-research-simulated-responses.aspx) with Simile | No published numbers yet. Gallup keeps the answers out of its official estimates |
+| Consumer research | Simulate | CVS Health works with [Simile](https://www.simile.com/blog/series-b), and has invested in it | The company's [own tests](https://www.cvshealth.com/content/dam/enterprise/cvs-enterprise/pdfs/2026/CVS_WhitepaperCVSxSimile.pdf) |
+| Brands | Simulate | Aaru says it put [92% of 340 brand pairs](https://aaru.com/stories/population-simulation-at-the-replication-floor-summary) in the right order of how often people really bought, from card records | Its own test, on past data. Just picking the bigger brand got 79% (of 333 pairs) |
+| Polling | Simulate | Gallup has [tested simulated answers](https://news.gallup.com/opinion/methodology/709373/gallup-begins-research-simulated-responses.aspx) with Simile since 2025, and announced a [joint product](https://www.simile.com/blog/gallup-simile) in December 2026 | No published numbers yet. Gallup keeps the answers out of its official estimates |
 | Interest rates | Simulate | Economists built [a simulated Fed committee](https://conference.nber.org/conf_papers/f244384.pdf) | Mixed. It beat "no change", but may have remembered the past |
 
 Three things stand out.
@@ -412,7 +415,7 @@ Three things stand out.
 
 ## 9. When should you forecast, and when should you simulate? {#forecast-or-simulate}
 
-Forecast when you need the odds of something with a clear outcome. Simulate when you need to compare options or find out why people react. Use both when a decision depends on how people respond, and check one against the other.
+Forecast when you need the odds of something with a clear outcome. Simulate when you want to know which way people will lean, and collect possible reasons why. Use both when a decision depends on how people respond, and check one against the other.
 
 Try it with a question of your own.
 
@@ -428,12 +431,12 @@ Say you are launching a product. You have several questions, and they don't all 
 |---|---|---|
 | Will a rival launch before us? | Forecast | One event, a date, public evidence |
 | Will the regulator approve it by March? | Forecast | It marks itself in March |
-| Which of these three slogans works best? | Simulate, then test the top two | You are comparing options, and direction is the strong side |
+| Which of these ten slogans are worth testing? | Simulate, then test the best few on people | It is a cheap first sift, and a rough one. In one large contest, AI was much better at which *question* would move than at which *message* would move it |
 | What will annoy people about it? | Simulate | You want reasons, not odds |
 | How many will we sell in the first year? | Neither alone | Size is where simulation is weakest; start from the sales of similar launches |
 | Should we launch at $10 or $12? | Small real experiment | If you can test it on real people, do that |
 
-Be most careful with sales, prices and advert clicks. Outside entertainment, I found no simulation that predicted any of them publicly beforehand and was then checked.
+Be most careful with sales, prices and advert clicks. Outside entertainment, I found no simulation that predicted any of them *publicly* beforehand and was then checked. (Alibaba's sales forecasts, above, weren't public.)
 
 The last row is easy to forget. Both tools are substitutes for finding out, and sometimes finding out is cheap.
 
@@ -441,7 +444,7 @@ The last row is easy to forget. Both tools are substitutes for finding out, and 
 
 Take the price rise once more.
 
-1. **Simulate** the reaction, to find the objections and to pick the better of two letters.
+1. **Simulate** the reaction, to find the objections before your customers do.
 2. **Forecast** the result: "If we raise the price by 10%, the chance that we lose more than 5% of customers within three months is 30%."
 3. **Test** it on a small group, chosen at random.
 4. **Keep score.** If you do raise the price, mark the forecast. If you don't, throw it away.
@@ -509,7 +512,7 @@ A forecast is a claim about what will happen, with a probability and a date, and
 
 <details markdown="1"><summary>Should I forecast or simulate?</summary>
 
-Forecast when the world will settle the question by a date. Simulate when you are comparing options or want to know why people react. Do both when the answer depends on how people respond to something you haven't done yet. If you can cheaply test on real people, do that instead. See [chapter 9](#forecast-or-simulate).
+Forecast when the world will settle the question by a date. Simulate when you are comparing options or want ideas about why people might react. Do both when the answer depends on how people respond to something you haven't done yet. If you can cheaply test on real people, do that instead. See [chapter 9](#forecast-or-simulate).
 
 </details>
 
@@ -537,17 +540,18 @@ The history of both fields in one table. Forecasting and simulation grew up sepa
 | July to October 2023 | Forecasting | [GPT-4 enters a live tournament](https://arxiv.org/abs/2310.13014) and does no better than always saying 50% |
 | February 2024 | Forecasting | The [Berkeley system](https://arxiv.org/abs/2402.18563) with search comes close to the crowd, in a backtest |
 | September 2024 | Forecasting | A ["superhuman" claim](https://safe.ai/blog/forecasting), quickly disputed; [ForecastBench](https://arxiv.org/abs/2409.19839) is launched, asking only about the future |
-| November 2024 | Simulation | Park's [1,052 interviewed Americans](https://arxiv.org/abs/2411.10109), and the "85%" headline |
+| November 2024 | Simulation | Park's [1,052 interviewed Americans](https://arxiv.org/abs/2411.10109), and the "85%" headline, which the November 2026 version drops |
 | May 2025 | Forecasting | Lightning Rod Labs trains a small model on [110,000 resolved questions](https://arxiv.org/abs/2505.17989) |
 | May 2025 | Forecasting | [Pitfalls](https://arxiv.org/abs/2506.00723): some test questions give away their own answer |
 | July 2025 | Simulation | [Centaur](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12390832/), a model trained on over 10 million human choices |
 | August 2025 | Forecasting | [A Stanford paper](https://arxiv.org/abs/2508.11800) shows why the usual training method makes forecasters overconfident |
-| September 2025 | Simulation | [Digital Twins are Funhouse Mirrors](https://arxiv.org/abs/2509.19088): 500 answers per person add almost nothing on new studies |
+| September 2025 | Simulation | [Digital Twins are Funhouse Mirrors](https://arxiv.org/abs/2509.19088): 500 answers per person add almost nothing to accuracy on new studies |
 | March 2026 | Forecasting | Mantic reports a [trained open model level with frontier models](https://thinkingmachines.ai/news/training-llms-to-predict-world-events/), in its own backtest |
-| July 2026 | Both | A forecasting [workshop](https://forecasting-workshop.github.io/) at ICML, with 84 papers; FRI says AI has [likely reached parity](https://forecastingresearch.substack.com/p/ai-models-have-likely-reached-parity) with superforecasters, and Good Judgment [disagrees](https://goodjudgment.substack.com/p/not-so-fast); the [*Nature* paper](https://www.nature.com/articles/s41586-026-10742-x) on predicting experiments; Simile raises money at a [$2B valuation](https://www.simile.ai/blog/series-b) |
+| July 2026 | Both | A forecasting [workshop](https://forecasting-workshop.github.io/) at ICML, with 84 papers; FRI says AI has [likely reached parity](https://forecastingresearch.substack.com/p/ai-models-have-likely-reached-parity) with superforecasters, and Good Judgment [disagrees](https://goodjudgment.substack.com/p/not-so-fast); the [*Nature* paper](https://www.nature.com/articles/s41586-026-10742-x) on predicting experiments; Simile raises money at a [$2B valuation](https://www.simile.com/blog/series-b) |
 | Summer 2026 | Forecasting | [A bot wins the Metaculus Cup](https://www.metaculus.com/notebooks/45734/announcing-the-metaculus-cup-summer-2026-winners/) for the first time |
 | November 2026 | Forecasting | Mantic trains [one agent to search, write code and forecast](https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/) |
 | November 2026 | Simulation | [Simulated polls lose to real ones](https://www.verasight.io/reports/synthetic-polls-vs-real-surveys-2026-midterms) on margin in the US midterms; the [Baltimore test](https://arxiv.org/abs/2611.31532) is published |
+| December 2026 | Simulation | [A blind contest with 26 teams](https://janpfander.github.io/llm_predictions_megastudy/paper.html): the right direction 70% of the time, where "it always works" gets 69% |
 | December 2026 | Forecasting | [SwingState](https://arxiv.org/abs/2612.17741): seven models, 506 races, all behind Polymarket |
 
 **Read next:** [Part 2, how AI forecasting works](/drafts/how-ai-forecasting-works-bwddehdh/), or [Part 3, how AI simulation works](/drafts/how-ai-simulation-works-cfgyecha/). They stand alone, so start with the one you need.
@@ -575,3 +579,4 @@ The main sources for this introduction. Parts 2 and 3 have the full lists.
 - Kazinnik and Sinclair (2026), [FOMC In Silico](https://conference.nber.org/conf_papers/f244384.pdf)
 - Lee, Merrill, Rocha and Karger (2026), [forecasting in simulated worlds](https://arxiv.org/abs/2611.35160), FRI
 - Vivalt (2026), [forecasting the results of economics trials](https://arxiv.org/abs/2610.38883)
+- *MAS4BE* (2026), [Alibaba's simulated merchants](https://arxiv.org/abs/2611.36894)

@@ -147,10 +147,10 @@ draw();
 })();
 })();
 /* pipeline loops, odds update, correction curve */
-(function(){
-var fig=document.getElementById("v-reference-pipeline");if(!fig)return;
+["reference-pipeline","sim-reference-pipeline","agent-loop"].forEach(function(id){
+var fig=document.getElementById("v-"+id);if(!fig)return;
 fig.classList.add("on");
-var bs=fig.querySelectorAll("[data-g]"),say=document.getElementById("reference-pipeline-say");
+var bs=fig.querySelectorAll("[data-g]"),say=fig.querySelector(".say");
 [].forEach.call(bs,function(b){b.addEventListener("click",function(){
 var g=b.dataset.g;
 [].forEach.call(bs,function(x){x.setAttribute("aria-pressed",x===b)});
@@ -158,7 +158,7 @@ var g=b.dataset.g;
 if(g==="all")fig.removeAttribute("data-on");else{fig.setAttribute("data-on",g);[].forEach.call(fig.querySelectorAll(".L"+g),function(e){e.classList.add("hot")})}
 say.textContent=b.dataset.say;
 })});
-})();
+});
 (function(){
 var fig=document.getElementById("v-odds-update");if(!fig)return;
 fig.classList.add("on");
@@ -238,5 +238,40 @@ n.textContent=done?"Your answer":Q[k][0];q.textContent=done?N[k]:Q[k][1];
 [].forEach.call(ab,function(b){b.addEventListener("click",function(){show(Q[at][b.dataset.v==="1"?2:3]);if(b.hidden)re.focus({preventScroll:true})})});
 re.addEventListener("click",function(){show("a");ab[0].focus({preventScroll:true})});
 show("a");
+})();
+(function(){
+var fig=document.getElementById("v-accuracy-ladder");if(!fig)return;
+fig.classList.add("on");
+var bs=fig.querySelectorAll("[data-m]"),rs=fig.querySelectorAll(".rows > [data-a]"),say=fig.querySelector(".say");
+[].forEach.call(bs,function(b){b.addEventListener("click",function(){
+var raw=b.dataset.m==="r";
+[].forEach.call(bs,function(x){x.setAttribute("aria-pressed",x===b)});
+[].forEach.call(rs,function(r){var v=raw?r.dataset.a:r.dataset.b,t=raw?(+v).toFixed(1):Math.round(v);
+r.querySelector(".stem").style.width=v+"%";r.querySelector(".dot").style.left=v+"%";var l=r.querySelector(".val");l.style.left=v+"%";l.textContent=t+"%";
+r.querySelector(".top").style.left=raw?100*r.dataset.a/r.dataset.b+"%":"100%"});
+say.textContent=raw?"The dashed line is how often people repeat their own answer. No twin gets there, and the dull rule is already most of the way.":"The line on the right is the person\u2019s own retest. Every score moves closer to it.";
+})});
+})();
+(function(){
+var fig=document.getElementById("v-correct-with-real"),inp=document.getElementById("correct-with-real-l");if(!fig||!inp)return;
+fig.classList.add("on");
+inp.addEventListener("input",function(){var l=+inp.value,t=l.toFixed(2),e=l*62+52-l*60;
+document.getElementById("correct-with-real-v").textContent=t;inp.setAttribute("aria-valuetext",t);
+document.getElementById("correct-with-real-f").textContent=t+" \u00d7 62 + (52 \u2212 "+t+" \u00d7 60)";
+document.getElementById("correct-with-real-r").textContent=e.toFixed(1)+"%"});
+})();
+(function(){
+var fig=document.getElementById("v-order-not-size"),inp=document.getElementById("order-not-size-s");if(!fig||!inp)return;
+fig.classList.add("on");
+var rs=fig.querySelectorAll("[data-r]");
+function x(v){return (v+1.5)/6*100}
+inp.addEventListener("input",function(){var k=inp.value/100,q=0;
+[].forEach.call(rs,function(e){var r=+e.dataset.r,p=e.dataset.p*k,s=e.querySelector(".stem");q+=(r-p)*(r-p);
+s.style.left=x(Math.min(r,p))+"%";s.style.width=Math.abs(r-p)/6*100+"%";e.querySelector(".dot.s").style.left=x(p)+"%"});
+var m=Math.sqrt(q/5);
+document.getElementById("order-not-size-v").textContent=inp.value+"%";inp.setAttribute("aria-valuetext",inp.value+"%");
+document.getElementById("order-not-size-m").textContent=m.toFixed(2);
+document.getElementById("order-not-size-t").textContent=m>1.05?"The sizes: bad":"The sizes: better than zero";
+document.getElementById("order-not-size-say").textContent=k===1?"Shrink the predictions. The correlation can\u2019t change, because it ignores size.":m>1.05?"Same order, same 0.82, and still worse than predicting zero.":"Same order, same 0.82, and now the predictions beat zero. The best setting here is about 37%."});
 })();
 </script>

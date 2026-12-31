@@ -74,7 +74,7 @@ Updated 31 December 2026. About 120 minutes to read in full; the index is there 
 
 <p class="fc-key"><a href="/drafts/ai-forecasting-gzqglguo/">Part 1. The introduction</a>: what each one is, why it matters, and when to use which<br>
 <strong>Part 2. How AI forecasting works</strong> (you are here): scoring, building, testing, and who is ahead<br>
-<a href="/drafts/how-ai-simulation-works-cfgyecha/">Part 3. How AI simulation works</a>: building the people, checking them, and who sells it</p>
+<a href="/drafts/how-ai-simulation-works-cfgyecha/">Part 3. How AI simulation works</a>: building the people, checking them, and the research behind it</p>
 
 This is the deep half on forecasting. A <dfn>forecast</dfn> here is a probability on an event with a deadline, such as "there is a 30% chance that this law passes by 30 June". The post covers how to score one, how to build a machine that makes them, and how good those machines are at the end of 2026. If words like *forecast* and *simulation* are new to you, start with [Part 1](/drafts/ai-forecasting-gzqglguo/).
 
@@ -1814,7 +1814,7 @@ This is the order I would work in. The ranking is my judgement. I asked how stro
 | 8 | **Long-range skill without the wait** | It matters most for decisions and is the hardest to test | Mantic, FRI |
 | 9 | **Choosing the questions that matter** | It could matter more than accuracy, but nobody agrees how to score it | FRI with the University of Chicago, Metaculus, Good Judgment |
 
-Number 6 is where forecasting and [simulation](/drafts/how-ai-simulation-works-cfgyecha/) meet. In a simulated world you can run the same year a thousand times, so you know the true odds and get your score at once. The doubt is whether the skill carries over. FRI compared how models did in its simulated worlds and on real questions, and the link was somewhere between [strong and nothing](https://arxiv.org/abs/2611.35160).
+Number 6 is where forecasting and [simulation](/drafts/how-ai-simulation-works-cfgyecha/) meet. In a simulated world you can run the same year a thousand times, so you know the true odds and get your score at once. The doubt is whether the skill carries over. FRI compared how models did in its simulated worlds and on real questions, and the link was somewhere between [strong and nothing](https://arxiv.org/abs/2611.35160). [Part 3 has the full story](/drafts/how-ai-simulation-works-cfgyecha/#simulate-then-forecast) of where the two fields meet.
 
 Can you score a forecast before the answer arrives? Partly. You can check how close it is to a good crowd, or whether it contradicts itself. Both work somewhat on short questions. Neither has been shown to work for long ones, which is where you'd want it.
 
@@ -1938,7 +1938,7 @@ The big open question is whether AI can beat busy markets and handle long, "what
 - **A fresh human benchmark.** ForecastBench's claim of parity rests on forecasts that people made in July 2024.
 - **Clean feedback.** Separate, dated, leak-free questions are scarce, and I think that is the main thing in the way ([chapter 22](#blockers)).
 - **Long horizons.** Very few AI forecasts beyond six months have been scored, and what exists isn't encouraging. For people there is a little more.
-- **What-if questions.** These are the ones decisions need, and only one branch ever happens. The first tests are [economics trials](https://arxiv.org/abs/2610.38883) and [simulated worlds](https://arxiv.org/abs/2611.35160), with mixed results (chapter 16).
+- **What-if questions.** These are the ones decisions need, and only one branch ever happens. The first tests are [economics trials](https://arxiv.org/abs/2610.38883) and [simulated worlds](https://arxiv.org/abs/2611.35160), with mixed results (chapter 16). Simulating the people who would react is the other road, and [Part 3 covers how that is going](/drafts/how-ai-simulation-works-cfgyecha/#simulate-then-forecast).
 - **Knowing which part works.** No tournament winner has published a test of its own pieces.
 - **Knowing what to ask.** A perfect answer to a question nobody has is worth nothing.
 
