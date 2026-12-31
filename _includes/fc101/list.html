@@ -146,4 +146,97 @@ fig.fcPlay=function(){auto=setInterval(function(){inp.value=+inp.value+1;draw();
 draw();
 })();
 })();
+/* pipeline loops, odds update, correction curve */
+(function(){
+var fig=document.getElementById("v-reference-pipeline");if(!fig)return;
+fig.classList.add("on");
+var bs=fig.querySelectorAll("[data-g]"),say=document.getElementById("reference-pipeline-say");
+[].forEach.call(bs,function(b){b.addEventListener("click",function(){
+var g=b.dataset.g;
+[].forEach.call(bs,function(x){x.setAttribute("aria-pressed",x===b)});
+[].forEach.call(fig.querySelectorAll(".hot"),function(e){e.classList.remove("hot")});
+if(g==="all")fig.removeAttribute("data-on");else{fig.setAttribute("data-on",g);[].forEach.call(fig.querySelectorAll(".L"+g),function(e){e.classList.add("hot")})}
+say.textContent=b.dataset.say;
+})});
+})();
+(function(){
+var fig=document.getElementById("v-odds-update");if(!fig)return;
+fig.classList.add("on");
+var M=[.448,.85,.45,1.2],use=[1,1,1,1],R=fig.querySelectorAll("[data-k]"),say=document.getElementById("odds-update-say");
+function draw(){
+var o=1,prev=null;
+[].forEach.call(R,function(r,i){
+if(use[i])o*=M[i];
+var p=100*o/(1+o),a=prev===null?p:prev,dn=i&&p<a;
+r.classList.toggle("off",!use[i]);
+r.querySelector(".stem").style.left=2*Math.min(a,p)+"%";r.querySelector(".stem").style.width=2*Math.abs(a-p)+"%";
+r.querySelector(".dot").style.left=2*p+"%";
+var v=r.querySelector(".val");v.style.left=2*p+"%";v.textContent=p.toFixed(1)+"%";v.classList.toggle("l",!!dn);
+r.querySelector(".o:not(.dot)").textContent=o.toFixed(3);prev=p;
+});
+say.textContent="The odds end at "+o.toFixed(3)+", which is a chance of "+Math.round(prev)+"%."+(use[1]&&use[2]&&use[3]?"":" With all three pieces of news it is 17%.");
+}
+[].forEach.call(fig.querySelectorAll("button"),function(b,i){b.addEventListener("click",function(){use[i+1]=1-use[i+1];b.setAttribute("aria-pressed",!!use[i+1]);draw()})});
+})();
+(function(){
+var fig=document.getElementById("v-platt-curve"),inp=document.getElementById("platt-curve-a");if(!fig||!inp)return;
+fig.classList.add("on");
+var a=Math.sqrt(3);
+function f(p){var x=Math.pow(p,a),y=Math.pow(1-p,a);return x/(x+y)}
+function draw(){
+var s="",i,root=Math.abs(a-Math.sqrt(3))<.003;
+for(i=0;i<=50;i++)s+=(i?"L":"M")+2*i+" "+(100-100*f(i/50)).toFixed(2);
+document.getElementById("platt-curve-c").setAttribute("d",s);
+[18,70,90].forEach(function(p){var q=100*f(p/100);
+fig.querySelector(".dot[data-p='"+p+"']").style.top=100-q+"%";
+fig.querySelector("path[data-p='"+p+"']").setAttribute("d","M"+p+" "+(100-p)+"V"+(100-q).toFixed(2));
+fig.querySelector("[data-o='"+p+"']").textContent=q.toFixed(1)+"%"});
+var t=a.toFixed(2)+(root?" (\u221a3)":"");
+document.getElementById("platt-curve-v").textContent=t;inp.setAttribute("aria-valuetext",t);
+document.getElementById("platt-curve-say").textContent=root?"A hard push. This is the setting Bridgewater used in 2025.":Math.abs(a-1)<.005?"No change at all. What the system said is what comes out.":a<1?"Pulled towards 50%. This is for a system that is too sure of itself.":a<1.3?"A gentle push away from 50%. This is for a system that is a little too timid.":"A hard push away from 50%. It pays only if the system really is that timid.";
+fig.querySelector(".plot").setAttribute("aria-label","The correction curve for a = "+t+". 18% becomes "+(100*f(.18)).toFixed(1)+"%, 70% becomes "+(100*f(.7)).toFixed(1)+"% and 90% becomes "+(100*f(.9)).toFixed(1)+"%. A straight diagonal shows a = 1, no change.");
+}
+inp.addEventListener("input",function(){a=+inp.value;if(a===1.73)a=Math.sqrt(3);draw()});
+[].forEach.call(fig.querySelectorAll("[data-a]"),function(b){b.addEventListener("click",function(){a=+b.dataset.a;if(a>1.732&&a<1.733)a=Math.sqrt(3);inp.value=a;draw()})});
+draw();
+})();
+(function(){
+var fig=document.getElementById("v-questions-needed"),inp=document.getElementById("questions-needed-g");if(!fig||!inp)return;
+fig.classList.add("on");
+var you=fig.querySelector(".you"),bar=you.querySelector(".b"),say=document.getElementById("questions-needed-say");
+function n(v,g){var r=Math.round(v);if([.005,.01,.02].indexOf(g)<0){var k=Math.pow(10,Math.floor(Math.log(r)/Math.LN10)-1);r=Math.round(v/k)*k}return r.toLocaleString("en-US")}
+function x(v){return Math.log(v/30)/Math.log(10000/30)*100}
+function draw(){
+var g=Math.round(inp.value*1000)/1000,a=.01907/g/g,b=.0715/g/g,t=n(a,g)+" to "+n(b,g)+" questions";
+bar.style.left=x(a)+"%";bar.style.width=x(b)-x(a)+"%";
+you.querySelector(".lb b").textContent=g.toFixed(3);you.querySelector(".lb span").textContent=t;
+document.getElementById("questions-needed-v").textContent=g.toFixed(3);inp.setAttribute("aria-valuetext",g.toFixed(3)+", "+t);
+say.textContent=(g<.006?"Many of the tricks in chapter 15 are worth about this much. ":"")+"Halve the gap and you need four times as many questions.";
+}
+inp.addEventListener("input",draw);draw();
+})();
+(function(){
+var fig=document.getElementById("v-field-timeline");if(!fig)return;
+fig.classList.add("on");
+var bs=fig.querySelectorAll("[data-i]"),ev=fig.querySelectorAll(".ev");
+[].forEach.call(bs,function(b,i){b.addEventListener("click",function(){
+[].forEach.call(bs,function(x){x.setAttribute("aria-pressed",x===b)});
+[].forEach.call(ev,function(e,k){e.classList.toggle("cur",k===i)});
+})});
+})();
+(function(){
+var fig=document.getElementById("v-which-to-use");if(!fig)return;
+fig.classList.add("on");
+var n=document.getElementById("which-to-use-n"),q=document.getElementById("which-to-use-q"),ab=fig.querySelectorAll("[data-v]"),re=fig.querySelector(".re"),cards=fig.querySelectorAll("[data-k]");
+var Q={a:["Question 1","Will the world settle it by a date, with a clear answer?","b","c","FBSN"],b:["Question 2, the last one","Does the answer depend on how people react to something you haven\u2019t done yet?","B","F","FB"],c:["Question 2, the last one","Is it about how a group of people would react?","S","N","SN"]},N={F:"Forecast",B:"Both",S:"Simulate",N:"Neither yet"},at;
+function show(k){
+at=k;var done=!Q[k],left=done?k:Q[k][4];
+n.textContent=done?"Your answer":Q[k][0];q.textContent=done?N[k]:Q[k][1];
+[].forEach.call(ab,function(b){b.hidden=done});re.hidden=k==="a";
+[].forEach.call(cards,function(c){c.classList.toggle("out",left.indexOf(c.dataset.k)<0);c.classList.toggle("won",done&&c.dataset.k===k)});
+}
+[].forEach.call(ab,function(b){b.addEventListener("click",function(){show(Q[at][b.dataset.v==="1"?2:3]);if(b.hidden)re.focus({preventScroll:true})})});
+re.addEventListener("click",function(){show("a");ab[0].focus({preventScroll:true})});
+show("a");
+})();
 </script>

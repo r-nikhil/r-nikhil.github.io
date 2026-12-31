@@ -1,0 +1,17 @@
+<figure class="full fc" id="v-platt-curve">
+<p class="fc-title">One setting that stretches a forecast</p>
+<p class="fc-sub">Left to right is what the system said. Bottom to top is the corrected number.</p>
+<div class="fc-pic">
+<div class="pc"><div class="plot" role="img" aria-label="The correction curve for a = 1.73. Below 50% it bends down, above 50% it bends up. 18% becomes 6.7%, 70% becomes 81.3% and 90% becomes 97.8%. A straight diagonal shows a = 1, no change.">
+<i class="h" style="top:0"></i><i class="h" style="top:50%"></i><i class="h" style="top:100%;background:var(--hair)"></i><i class="v" style="left:50%"></i>
+<span class="y n" style="top:100%">0%</span><span class="x n" style="left:0%">0%</span><span class="y n" style="top:50%">50%</span><span class="x n" style="left:50%">50%</span><span class="y n" style="top:0%">100%</span><span class="x n" style="left:100%">100%</span>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="perfect" d="M0 100L100 0"/><path class="cv" id="platt-curve-c" d="M0 100L2 99.88L4 99.59L6 99.16L8 98.57L10 97.82L12 96.93L14 95.87L16 94.65L18 93.25L20 91.69L22 89.95L24 88.04L26 85.96L28 83.7L30 81.27L32 78.68L34 75.93L36 73.04L38 70.01L40 66.87L42 63.62L44 60.29L46 56.9L48 53.46L50 50L52 46.54L54 43.1L56 39.71L58 36.38L60 33.13L62 29.99L64 26.96L66 24.07L68 21.32L70 18.73L72 16.3L74 14.04L76 11.96L78 10.05L80 8.31L82 6.75L84 5.35L86 4.13L88 3.07L90 2.18L92 1.43L94 0.84L96 0.41L98 0.12L100 0"/><path class="mv" data-p="18" d="M18 82V93.25"/><path class="mv" data-p="70" d="M70 30V18.73"/><path class="mv" data-p="90" d="M90 10V2.18"/></svg>
+<i class="dot o" style="left:18%;top:82%"></i><i class="dot" data-p="18" style="left:18%;top:93.25%"></i><i class="dot o" style="left:70%;top:30%"></i><i class="dot" data-p="70" style="left:70%;top:18.73%"></i><i class="dot o" style="left:90%;top:10%"></i><i class="dot" data-p="90" style="left:90%;top:2.18%"></i>
+<span class="t q" style="left:60%;top:44%">a = 1: no change</span></div>
+<div class="side"><p class="q">It said, and what it becomes</p><p class="to"><span class="n">18%</span><i></i><b class="n" data-o="18">6.7%</b></p><p class="to"><span class="n">70%</span><i></i><b class="n" data-o="70">81.3%</b></p><p class="to"><span class="n">90%</span><i></i><b class="n" data-o="90">97.8%</b></p></div></div>
+<div class="ctl need-js"><label for="platt-curve-a"><span>The setting, a</span><b class="n" id="platt-curve-v">1.73 (√3)</b></label><input type="range" id="platt-curve-a" min="0.5" max="2" step="0.01" value="1.73"></div>
+<div class="btns need-js"><span class="q">Try</span><button type="button" data-a="0.7">0.7</button><button type="button" data-a="1">1</button><button type="button" data-a="1.14">1.14</button><button type="button" data-a="1.7320508">√3</button></div>
+<p class="say" id="platt-curve-say" aria-live="polite">A hard push. This is the setting Bridgewater used in 2025.</p>
+</div>
+<figcaption>Above 1 the numbers move away from 50%, below 1 towards it. The right setting depends on the model. The curve is p<sup>a</sup> / (p<sup>a</sup> + (1 − p)<sup>a</sup>), with the shift b at 0. My arithmetic.</figcaption>
+</figure>
