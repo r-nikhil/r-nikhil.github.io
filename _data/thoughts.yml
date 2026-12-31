@@ -9,7 +9,8 @@
 #           (1.2 = short, 1.4, 1.8, 2.2, 2.6 = very long). Set it to make one thought stand out.
 #   date:   the tweet's date, YYYY-MM-DD (shown as "2 Dec"; the year shows only for past years)
 #   posts:  one item per tweet. A single tweet has one item; a thread has one item per post, in order.
-#     url:  the tweet's link (the card and the X mark open the first one; each post opens its own)
+#     url:  the tweet's link (the card and the X mark open the first one; each post opens its own).
+#           Leave it out for a thought written here and not on X: the card then has no X mark and no links.
 #     text: the tweet's text, copied once (the page never loads anything from X)
 #     images: optional list of image files from the post, saved under /assets/thoughts/; shown as small thumbnails
 #
@@ -192,6 +193,42 @@
     - url: https://x.com/rnikhilcom/status/1666919036826025985
       text: |-
         Owners prefer to deal with downturns by simply hoping to ride it out. Maybe a cultural thing but did not see prices drop sharply at all for even a year or two
+
+- title: "Thinking about how to use AI effectively"
+  date: 2026-12-31
+  posts:
+    - text: |-
+        I spend a lot of time working with Claude, ChatGPT, Codex and everything else. I love these tools. I would pay at least 10x what they currently charge to keep using them, and I would have no problem with that.
+
+        Since the first time I wrote a rap song with one in 2022, and quit my job immediately after, I understood their potential and wanted to use them every day. The usage has only been climbing since then. Earlier it was entertainment: rap songs, haiku. Then it was small extensions, really bad proofs of concept and small tools I cared about. Then it was finding bugs in the basic Python scripts I wrote, because I was always a terrible programmer. From there it went to giving it my health data, and every contract I sign for review instead of a third-party auditor. Then filing my taxes. Then very serious, sensitive questions. And now it is literally 70%+ of the thoughts I have in my head on a day-to-day basis.
+
+        Earlier I used to spend a week on research just to understand a space. How do you do cross-selling? How do you stagger multiple products on top of each other? What is the marginal utility of doing it? I used to spend weeks thinking about things.
+
+        I don't think I'm that smart. I have worked with people who are, I don't know, 180 IQ maybe, and I know for a fact that compared to them I feel dumb. I am above average, but I would never call myself smart. I've seen how smart people work.
+
+        What I have always done is outwork the other person. In poker I spent more hours studying than my peers. In general, my character is that I just outwork and outstudy the other person.
+
+        And it's not like AI has made me smarter either. It has just made me faster. It has accelerated everything I do. All of this is making me realise that I've become super reliant on AI. It slowly crept up into my life.
+
+        We were recently implementing role-based access control and a P&L aggregation strategy. My first thought was: okay, the happy flow is fine, we have thought through it and how the intended numbers should look. But let me just ask Claude or Codex for every other edge case. Why bother actually sitting and figuring it out? Why bother even thinking it through?
+
+        My biggest fear in all this is: what happens if my critical thinking goes away? Actually, it's not a fear as much as it's becoming a reality. The muscle is atrophying for sure.
+
+        When I used to think through edge cases earlier, it was uncomfortable. It was a long, time-taking process. But I definitely put in the effort, and while thinking through those cases I came up with a lot of issues, a lot of new insights and, to be honest, genuine improvements in how I could implement something.
+
+        I've never been a product or web engineer. But I have written malware and reverse engineering software, and I've always looked for the tricky ways in, the edge cases. Critical thinking was very important there, because you're trying to think about ten different systems, how they will all interact, the second-order effects, how they will break. Even in poker it was like: the happy flow is great, but what is the edge case? What is the way people could exploit this? What are the ways things can go wrong? I was consulting companies on fraud detection, matchmaking, collusion, chip dumping and all of that.
+
+        Now I just work on the happy flow and say, hey, tell me all the ways this can break. Sure, I obviously don't prompt it that way. I give it a much more elaborate half-page prompt asking it to think through edge cases, do adversarial reviews and so on. But the thinking is not mine.
+
+        A big part of my identity is being able to identify loopholes and edge cases, trying to exploit them and getting better at them. Be it on the table, be it in business, be it in my career, a lot of the approach I've taken is slightly unorthodox. I've always looked for the more interesting path, the more fun path to work on.
+
+        If AI is atrophying the skills which allow me to take the unorthodox approach, it's also affecting my self-identity. What the fuck am I even doing? Is this who I am? And if AI is just going to commoditise that, then yeah, this is a mini identity crisis and a mini post to call it out.
+
+        I'm sure a lot of my close friends echo this sentiment. A lot of this post comes from talking to them and seeing how it's affecting them. I don't know if somebody has written something like this already.
+
+        I think it ruins your critical reasoning skills if you use it to outsource your thinking. So what I've decided is to use AI only for the doing part of things and not the thinking part. I come up with the plan, then give it to the AI, then work on top of what it does. Never start with the AI for my planning.
+
+        Writing actually improves critical thinking. Every time I have written a long-form article, the writing forced me to think deeper and think through edge cases. I originally started writing for exactly that reason. So I've decided to change how I use AI for my posts going forward. Grammar, typo, sentence rewrites are the only things imo are fine to take help on.
 
 - title: "Binance P2P and the 1% tax"
   date: 2023-11-17
